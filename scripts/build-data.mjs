@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import polygonClipping from "polygon-clipping";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const src = (f) => join(root, "data/source", f);
@@ -76,6 +77,21 @@ const wings = wingsSrc.pods.map((pod) => {
   const ring = pod.kmlPolygonLonLat.map(([lon, lat]) => toLocal(lon + dLon, lat + dLat));
   return { podId: pod.id, wing: pod.wing, color: wingsSrc.wingColors[pod.wing], ring, centroid: centroid(ring) };
 });
+
+// The KML pods are traced from oblique imagery, so even after the shift they overhang the real footprint.
+// Clip each pod to the OSM body so floors/roof caps never stick out of the building ("clip" = largest piece).
+{
+  const bodyRing = buildings.find((b) => b.role === "prp-body").ring;
+  const close = (r) => [...r, r[0]];
+  for (const w of wings) {
+    const res = polygonClipping.intersection([close(w.ring)], [close(bodyRing)]);
+    let best = null;
+    for (const poly of res) { const r = poly[0].slice(0, -1); const a = Math.abs(ringArea(r)); if (!best || a > best.a) best = { a, r }; }
+    w.clip = best && best.a > 40 ? best.r.map(([x, z]) => [round(x), round(z)]) : w.ring;
+    w.clipCentroid = centroid(w.clip).map((v) => round(v));
+    w.clipAreaM2 = round(best ? best.a : Math.abs(ringArea(w.ring)), 0);
+  }
+}
 
 const world = {
   schemaVersion: 1,
@@ -207,8 +223,90 @@ const PILOT = { anchor: "E2", inwardBearingDeg: 82, xAxisPointsSouth: true, stat
     const a = nodeById(idOf[ed.from]), b = nodeById(idOf[ed.to]);
     edges.push({ a: a.id, b: b.id, len: ed.lengthM ?? round(Math.hypot(a.x - b.x, a.z - b.z)), kind: ed.kind === "stairs" ? "stairs" : "corridor", accessible: ed.kind !== "stairs", status: "unverified" });
   }
-  graph = { schemaVersion: 1, nodes: [...nodes.values()], edges, pilot: { ...PILOT, note: "indoor layout from an unverified step-count survey; orientation provisional" } };
+
+  const byId = new Map([...nodes.values()].map((n) => [n.id, n]));
+  // ---- multi-floor estimate: every pod gets a corridor loop, a core (stairs + lift) and rooms on each level ----
+  // ALL of this is ESTIMATED: rooms are spaced evenly round the inset of each wing's footprint in room-number order.
+  // It makes search/routing/floor views work now; real corridor shapes replace it when the on-campus captures arrive.
+  const podOf = (r) => r.podCandidates?.[0] ?? (r.wing ? wings.find((w) => w.wing === r.wing)?.podId : null) ?? "C-MAIN";
+  const podById = new Map(wings.map((w) => [w.podId, w]));
+  const natural = (a, b) => a.label.localeCompare(b.label, undefined, { numeric: true });
+  const pilotRoom = (r) => byId.has("room:" + r.label.toUpperCase()) && byId.get("room:" + r.label.toUpperCase()).pilot;
+  const LEVELS = [-1, 0, 1, 2, 3, 4, 5, 6, 7];
+  const scaleRing = (ring, c, k) => ring.map(([x, z]) => [c[0] + (x - c[0]) * k, c[1] + (z - c[1]) * k]);
+  const meanR = (ring, c) => ring.reduce((a, [x, z]) => a + Math.hypot(x - c[0], z - c[1]), 0) / ring.length;
+  const perim = (ring) => { const seg = []; let tot = 0; for (let i = 0; i < ring.length; i++) { const a = ring[i], b = ring[(i + 1) % ring.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); seg.push([a, b, l]); tot += l; } return { seg, tot }; };
+  const along = (pr, t) => { let d = ((t % 1) + 1) % 1 * pr.tot; for (const [a, b, l] of pr.seg) { if (d <= l) { const u = l ? d / l : 0; return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]; } d -= l; } return pr.seg[0][0]; };
+  const addNode = (id, x, z, level, kind, extra = {}) => { const n = { id, x: round(x), z: round(z), level, indoor: true, kind, est: true, ...extra }; nodes.set(id, n); byId.set(id, n); return n; };
+  const addEdge = (a, b, kind, extra = {}) => { const A = byId.get(a), B = byId.get(b); edges.push({ a, b, len: round(Math.hypot(A.x - B.x, A.z - B.z)), kind, accessible: true, status: "estimated", ...extra }); };
+  const loops = new Map(); // `${pod}|${level}` -> [door node ids in loop order]
+  const seenIds = new Set();
+  for (const w of wings) {
+    const c = w.clipCentroid, R = meanR(w.clip, c);
+    const roomRing = scaleRing(w.clip, c, Math.max(0.5, 1 - 4.5 / R)), loopRing = scaleRing(w.clip, c, Math.max(0.3, 1 - 9 / R));
+    const rp = perim(roomRing), lp = perim(loopRing);
+    for (const L of LEVELS) {
+      if (L === -1 && w.podId !== "C-MAIN") continue;
+      const core = addNode(`core:${w.podId}:${L}`, c[0], c[1], L, "junction", { pod: w.podId });
+      const list = rooms.filter((r) => r.level === L && podOf(r) === w.podId).sort(natural);
+      const doors = [];
+      const n = list.length;
+      list.forEach((r, i) => {
+        const t = (i + 0.5) / n;
+        const [rx, rz] = along(rp, t), [dx, dz] = along(lp, t);
+        const pil = pilotRoom(r);
+        let id = "room:" + r.id; while (seenIds.has(id)) id += "+"; seenIds.add(id);
+        r.node = pil ? "room:" + r.label.toUpperCase() : id;
+        r.podId = w.podId;
+        if (pil) { const pn = byId.get(r.node); r.x = pn.x; r.z = pn.z; r.posTag = "unverified"; return; }
+        r.x = round(rx); r.z = round(rz); r.posTag = "estimated";
+        const door = addNode(`door:${id.slice(5)}`, dx, dz, L, "junction", { pod: w.podId });
+        addNode(id, rx, rz, L, r.kind === "restroom" ? "restroom" : "room", { pod: w.podId, ...(r.kind === "restroom" ? { gender: r.gender ?? null, staff: !!r.staff } : {}) });
+        addEdge(id, door.id, "corridor");
+        doors.push(door.id);
+      });
+      for (let i = 0; i < doors.length; i++) if (doors.length > 1 && (i + 1 < doors.length || doors.length > 2)) addEdge(doors[i], doors[(i + 1) % doors.length], "corridor");
+      const spokes = Math.min(doors.length, 3); for (let k = 0; k < spokes; k++) addEdge(core.id, doors[Math.floor((k * doors.length) / spokes)], "corridor");
+      if (!doors.length) { const lp0 = along(lp, 0); const h = addNode(`door:${w.podId}:${L}:hub`, lp0[0], lp0[1], L, "junction", { pod: w.podId }); addEdge(core.id, h.id, "corridor"); doors.push(h.id); }
+      loops.set(w.podId + "|" + L, doors);
+    }
+    for (const L of LEVELS) { // stairs and lift between consecutive levels (same core position: estimated)
+      if (!byId.has(`core:${w.podId}:${L}`) || !byId.has(`core:${w.podId}:${L + 1}`)) continue;
+      edges.push({ a: `core:${w.podId}:${L}`, b: `core:${w.podId}:${L + 1}`, len: 6, kind: "stairs", accessible: false, status: "estimated" });
+      edges.push({ a: `core:${w.podId}:${L}`, b: `core:${w.podId}:${L + 1}`, len: 4, kind: "lift", accessible: true, status: "estimated" });
+    }
+  }
+  // neighbouring pods link where their loops come within 40 m (one link per pair per level)
+  const pods = wings.map((w) => w.podId);
+  for (const L of LEVELS) for (let i = 0; i < pods.length; i++) for (let j = i + 1; j < pods.length; j++) {
+    const A = loops.get(pods[i] + "|" + L), B = loops.get(pods[j] + "|" + L); if (!A || !B) continue;
+    let best = null; for (const a of A) for (const b of B) { const d = Math.hypot(byId.get(a).x - byId.get(b).x, byId.get(a).z - byId.get(b).z); if (!best || d < best.d) best = { a, b, d }; }
+    if (best && best.d < 40) addEdge(best.a, best.b, "corridor");
+  }
+  // every level must be one connected piece on its own (otherwise step-free routes would be forced round via other floors):
+  // keep joining the two closest separate groups of pods until only one is left
+  for (const L of LEVELS) {
+    const here = pods.filter((p) => loops.has(p + "|" + L)); const parent = new Map(here.map((p) => [p, p]));
+    const find = (p) => (parent.get(p) === p ? p : find(parent.get(p)));
+    const podEdges = edges.filter((e) => e.kind === "corridor" && byId.get(e.a)?.level === L && byId.get(e.b)?.level === L && byId.get(e.a).pod && byId.get(e.b).pod && byId.get(e.a).pod !== byId.get(e.b).pod);
+    for (const e of podEdges) parent.set(find(byId.get(e.a).pod), find(byId.get(e.b).pod));
+    for (;;) {
+      let best = null;
+      for (const pa of here) for (const pb of here) { if (find(pa) === find(pb)) continue; for (const a of loops.get(pa + "|" + L)) for (const b of loops.get(pb + "|" + L)) { const d = Math.hypot(byId.get(a).x - byId.get(b).x, byId.get(a).z - byId.get(b).z); if (!best || d < best.d) best = { a, b, d, pa, pb }; } }
+      if (!best) break;
+      addEdge(best.a, best.b, "corridor"); parent.set(find(best.pa), find(best.pb));
+    }
+  }
+  // ground floor: each named entrance walks into its pod; pilot junction joins the E loop
+  for (const e of entrances.filter((e) => e.ref && e.pod)) {
+    const L0 = loops.get(e.pod + "|0"); if (!L0) continue;
+    let best = null; for (const d of L0) { const dd = Math.hypot(byId.get(d).x - e.x, byId.get(d).z - e.z); if (!best || dd < best.dd) best = { d, dd }; }
+    if (best && byId.has("ent:" + e.ref) && !(e.ref === "E2")) addEdge("ent:" + e.ref, best.d, "corridor");
+  }
+  if (byId.has("pilot:j1")) { const L0 = loops.get("E|0"); const j = byId.get("pilot:j1"); let best = null; for (const d of L0) { const dd = Math.hypot(byId.get(d).x - j.x, byId.get(d).z - j.z); if (!best || dd < best.dd) best = { d, dd }; } addEdge("pilot:j1", best.d, "corridor", { status: "unverified" }); }
+  graph = { schemaVersion: 2, nodes: [...nodes.values()], edges, pilot: { ...PILOT, note: "indoor layout from an unverified step-count survey; orientation provisional" } };
   writeFileSync(out("graph.json"), JSON.stringify(graph));
+  writeFileSync(out("rooms.json"), JSON.stringify(rooms)); // rewritten with estimated x/z + graph node per room
 }
 
 // ---- 4. Checks: bad data fails the build, not the user -----------------------
@@ -231,9 +329,13 @@ for (const e of entrances.filter((e) => e.pod)) { // each entrance must sit on i
   const seen = new Set(["ent:C1"]), q = ["ent:C1"]; while (q.length) for (const n of adj.get(q.pop()) ?? []) if (!seen.has(n)) { seen.add(n); q.push(n); }
   for (const ref of ["C1", "C2", "C3", "A1", "E1", "E2"]) if (!seen.has("ent:" + ref)) fail("entrance " + ref + " is not connected to C1 in graph.json");
   if (!seen.has("room:G31")) fail("room G31 is not reachable");
+  const lost = rooms.filter((r) => !r.node || !seen.has(r.node)); if (lost.length) fail(lost.length + " rooms unreachable from C1, e.g. " + lost.slice(0, 5).map((r) => r.label).join(", "));
+  const ids = new Set(graph.nodes.map((n) => n.id)); if (ids.size !== graph.nodes.length) fail("duplicate graph node ids");
+  for (const w of wings) if (w.clipAreaM2 < 150) fail("wing " + w.podId + " clipped to only " + w.clipAreaM2 + " m2");
   const longConn = graph.edges.filter((e) => e.kind === "connector" && e.len > 45); if (longConn.length) fail("connector longer than 45 m");
   console.log(`graph.json: ${graph.nodes.length} nodes, ${graph.edges.length} edges (${graph.edges.filter((e) => e.inferred).length} inferred connectors, ${graph.edges.filter((e) => e.status === "unverified").length} unverified indoor)`);
 }
+console.log("wing clip areas m2: " + wings.map((w) => w.podId + "=" + w.clipAreaM2).join(" "));
 const unmapped = rooms.filter((r) => r.level >= 0 && !r.wing).length;
 console.log(`world.json: ${buildings.length} buildings, ${paths.length} paths, ${entrances.length} entrances, ${wings.length} wing pods`);
 console.log(`rooms.json: ${rooms.length} rooms, ${rooms.filter((r) => r.kind === "restroom").length} restrooms, ${unmapped} without a wing (known KML gaps)`);

@@ -15,7 +15,7 @@ export interface Building {
 }
 export interface PathWay { id: string; kind: "road" | "footway" | "steps"; name: string | null; tunnel: boolean; points: XZ[] }
 export interface Entrance { id: string; ref: string | null; kind: string; lat: number; lon: number; x: number; z: number; addrFlats: string | null; pod: string | null }
-export interface WingPod { podId: string; wing: string; color: string; ring: XZ[]; centroid: XZ }
+export interface WingPod { podId: string; wing: string; color: string; ring: XZ[]; centroid: XZ; clip: XZ[]; clipCentroid: XZ; clipAreaM2: number }
 export interface Level { index: number; label: string; name: string; tag: Tag }
 export interface World {
   schemaVersion: number;
@@ -38,4 +38,6 @@ export interface Room {
   areaM2: number | null;
   dimsM: { length: number; breadth: number; tag: Tag } | null;
   flags: string[];
+  // estimated placement from the generated floor layout (replaced by measured data later)
+  x?: number; z?: number; node?: string; podId?: string; posTag?: Tag;
 }

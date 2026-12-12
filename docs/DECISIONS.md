@@ -25,3 +25,14 @@ Each entry: what we chose, what it costs, and how to defend it.
 - GPS: 1-D Kalman-style smoothing, fixes worse than 80 m ignored; in GPS mode the character glides to the fix (teleports if >80 m off). Further than 400 m from PRP we stay in demo spot and say so.
 - "Nearest restroom" is wing-level only until exact restroom positions are captured.
 - Tests: `npm test` (14 engine tests).
+
+## D-FLOORS: all floors, cut-away view, PRP look (Phase 2 scaffold, built before the captures)
+- **Floors B-7 are an ESTIMATE, labelled as such in the UI.** `scripts/build-data.mjs` clips each wing pod (community KML, shifted) to the OSM body outline, spaces that wing's rooms evenly round an inset ring in room-number order, and builds a corridor loop, a stairs+lift core per wing, links between neighbouring wings, and entrance doors on the ground floor. Every room gets `x, z, node, posTag` in `rooms.json`; every generated edge is `status: "estimated"`.
+- **Build-time guarantees:** every room reachable from C1; each floor is one connected piece (so step-free routes never detour via other floors); no duplicate node ids.
+- **Routing:** one graph, stairs and lift are parallel edges between floors, "Step-free" removes stairs. The start snaps to indoor or outdoor edges depending on the view, so standing outside never starts inside a corridor.
+- **Views:** "Out" = whole building (facade); a floor button = cut-away of that floor (upper floors hidden, walls translucent, rooms as coloured blocks with labels). Player height follows the floor.
+- **PRP look** (documented cues only): light facade, repeating glazed bands, projecting slab edges, wing-coloured roof caps (orange A/E, yellow C, green B/D/F from the community map), landscaped green centre with trees. Interior colours are a style placeholder until finish photos arrive. Not done: the large central clock (location not documented).
+- **Offline:** service worker caches the app shell and map data so routing works indoors without signal (production only).
+
+### What the captures will replace
+Corridor shapes and door positions (replace estimated loops), lift/stair positions, restroom positions, finish colours, clock location.

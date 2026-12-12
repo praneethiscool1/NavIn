@@ -3,6 +3,11 @@ import { useMemo } from "react";
 import * as THREE from "three";
 import { Edges, Line } from "@react-three/drei";
 import type { Building, Entrance, PathWay, World } from "@/engine/types";
+import { useNav } from "@/state/store";
+import Label from "./Label";
+import Interior from "./Interior";
+import Greenery from "./Greenery";
+import Facade from "./Facade";
 
 // Shape lives in the XY plane and extrudes along +Z. Rotating the mesh by -90deg about X lays it flat:
 // shape (sx, sy) -> world (x = sx, z = -sy), extrusion depth -> world y (up). So we feed the shape (x, -z).
@@ -32,24 +37,6 @@ function Path({ p }: { p: PathWay }) {
   return <Line points={pts} color={color} lineWidth={p.kind === "road" ? 3 : 2} dashed={p.tunnel} dashSize={1} gapSize={0.8} />;
 }
 
-// Text label drawn into a small canvas and shown as a camera-facing sprite. (drei's <Html> overlay caused a
-// React 19 dev-mode error, and a canvas sprite also keeps working offline with no font download.)
-function Label({ text, y }: { text: string; y: number }) {
-  const tex = useMemo(() => {
-    const c = document.createElement("canvas"); c.width = 128; c.height = 64;
-    const g = c.getContext("2d")!;
-    g.fillStyle = "#0b1b2b"; g.beginPath(); g.roundRect(4, 8, 120, 48, 12); g.fill();
-    g.fillStyle = "#fff"; g.font = "bold 34px system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
-    g.fillText(text, 64, 33);
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-  }, [text]);
-  return (
-    <sprite position={[0, y, 0]} scale={[6, 3, 1]}>
-      <spriteMaterial map={tex} depthWrite={false} />
-    </sprite>
-  );
-}
-
 function Pin({ e }: { e: Entrance }) {
   const main = e.kind === "main";
   return (
@@ -58,21 +45,34 @@ function Pin({ e }: { e: Entrance }) {
         <cylinderGeometry args={[0.45, 0.45, 2.4, 16]} />
         <meshStandardMaterial color={main ? "#00c2ff" : "#ffb300"} emissive={main ? "#00c2ff" : "#ffb300"} emissiveIntensity={1.4} />
       </mesh>
-      {e.ref && <Label text={e.ref} y={4.2} />}
+      {e.ref && <Label text={e.ref} y={4.2} scale={6.4} />}
     </group>
   );
 }
 
 export default function Campus({ world }: { world: World }) {
+  const view = useNav((s) => s.view);
+  const level = useNav((s) => s.level);
+  const inside = view === "inside";
+  const fh = world.floorHeightM.value;
+  const cutY = inside ? Math.max(level, 0) * fh : null; // in the cut-away, the body is only drawn up to the chosen floor
   return (
     <group>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.03, 0]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.03, 0]} visible={!(inside && level < 0)}>
         <planeGeometry args={[1200, 1200]} />
-        <meshStandardMaterial color="#dbe6d3" />
+        <meshStandardMaterial color="#cfe3bd" />
       </mesh>
-      {world.buildings.map((b) => (
-        <Extruded key={b.id} b={b} color={COLORS[b.role]} edge={b.role !== "prp-outline"} />
-      ))}
+      {world.buildings.map((b) => {
+        if (inside && b.role === "prp-roof") return null; // canopies would hide the floor
+        if (b.role === "prp-body") {
+          if (inside && level <= 0) return null;           // ground / lower floors: nothing underneath to draw
+          return <Extruded key={b.id} b={cutY !== null ? { ...b, heightM: cutY } : b} color={COLORS[b.role]} />;
+        }
+        return <Extruded key={b.id} b={b} color={COLORS[b.role]} edge={b.role !== "prp-outline"} />;
+      })}
+      {!inside && <Facade world={world} />}
+      {inside && <Interior world={world} />}
+      <Greenery world={world} />
       {world.paths.map((p) => <Path key={p.id} p={p} />)}
       {world.entrances.map((e) => <Pin key={e.id} e={e} />)}
     </group>

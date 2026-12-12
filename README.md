@@ -14,3 +14,10 @@ Controls: WASD move, Shift run, drag to look, Q/E turn, wheel zoom, on-screen st
 
 ## Data
 `data/source/prp.geojson` is OpenStreetMap data (ODbL, (c) OpenStreetMap contributors). `PRP-room-inventory.csv` is extracted from VIT's published room schedule. `wings.json` is transcribed from a student-made Google My Maps. Provenance tags (verified / derived / estimated / missing) are described in the blueprint.
+
+
+## Status (Phase 2 scaffold)
+- Outside view with PRP facade, wing colours and greenery; floor cut-away B-7 with estimated rooms
+- Search any of 531 rooms, route from where you stand (any floor), nearest restroom, step-free mode
+- GPS mode (needs HTTPS: deploy to Vercel), installable PWA, works offline after first load
+- `npm test` runs the engine tests; `npm run data` regenerates `public/data/*`

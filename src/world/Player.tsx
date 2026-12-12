@@ -60,19 +60,21 @@ export default function Player() {
       player.heading += diff * Math.min(1, dt * 12);
     }
     player.yaw = cam.yaw;
-    if (mesh.current) { mesh.current.position.set(player.x, 0, player.z); mesh.current.rotation.y = player.heading; }
+    const st = useNav.getState(), baseY = st.view === "inside" ? st.level * (st.world?.floorHeightM.value ?? 4) : 0;
+    player.y += (baseY - player.y) * Math.min(1, dt * 6); // glide up/down when you change floor
+    if (mesh.current) { mesh.current.position.set(player.x, player.y, player.z); mesh.current.rotation.y = player.heading; }
 
     // follow camera (smoothed)
     // Camera collision: if the camera would sit inside a building, pull it closer to the player until it is clear.
     const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
-    const blds = useNav.getState().world?.buildings ?? [];
+    const blds = st.view === "inside" ? [] : st.world?.buildings ?? []; // cut-away view: no walls to bump into
     let d = cam.dist;
-    const at = (dist: number) => new THREE.Vector3(player.x + Math.sin(cam.yaw) * cp * dist, 1.6 + sp * dist, player.z + Math.cos(cam.yaw) * cp * dist);
+    const at = (dist: number) => new THREE.Vector3(player.x + Math.sin(cam.yaw) * cp * dist, player.y + 1.6 + sp * dist, player.z + Math.cos(cam.yaw) * cp * dist);
     let want = at(d);
     while (d > 4 && insideSolid(blds, want.x, want.y, want.z)) { d -= 2; want = at(d); }
     if (snap.current) { state.camera.position.copy(want); snap.current = false; }
     else state.camera.position.lerp(want, 1 - Math.exp(-dt * 10));
-    state.camera.lookAt(player.x, 1.4, player.z);
+    state.camera.lookAt(player.x, player.y + 1.4, player.z);
   });
 
   return (

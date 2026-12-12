@@ -36,7 +36,9 @@ export default function Minimap() {
       ctx.globalAlpha = 0.55; for (const w of world.wings) poly(w.ring, w.color); ctx.globalAlpha = 1;
       for (const e of world.entrances) { ctx.fillStyle = e.kind === "main" ? "#00a8e0" : "#ffb300"; ctx.beginPath(); ctx.arc(X(e.x), Z(e.z), e.ref ? 3 : 1.8, 0, 7); ctx.fill(); if (e.ref) { ctx.fillStyle = "#222"; ctx.font = "9px system-ui"; ctx.fillText(e.ref, X(e.x) + 4, Z(e.z) - 3); } }
       // player arrow: heading 0 = facing +z (south). Screen angle: rotate so arrow points along (sin h, cos h).
-      const rt = useNav.getState().route;
+      const nv = useNav.getState();
+      if (nv.view === "inside") { ctx.fillStyle = "#37474f"; for (const r of nv.rooms) if (r.level === nv.level && r.x !== undefined) { ctx.beginPath(); ctx.arc(X(r.x), Z(r.z!), 1.4, 0, 7); ctx.fill(); } }
+      const rt = nv.route;
       if (rt && rt.points.length > 1) {
         ctx.beginPath(); rt.points.forEach((q, i) => (i ? ctx.lineTo(X(q.x), Z(q.z)) : ctx.moveTo(X(q.x), Z(q.z))));
         ctx.strokeStyle = "#00e5ff"; ctx.lineWidth = 3; ctx.lineJoin = "round"; ctx.stroke();
