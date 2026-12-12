@@ -1,0 +1,39 @@
+"use client";
+import { Canvas } from "@react-three/fiber";
+import { useEffect } from "react";
+import { camera as cam, useNav } from "@/state/store";
+import Campus from "./Campus";
+import Player from "./Player";
+
+export default function Scene() {
+  const world = useNav((s) => s.world);
+
+  // drag to orbit the camera, wheel / pinch-less zoom
+  useEffect(() => {
+    let down = false, lx = 0, ly = 0;
+    const md = (e: PointerEvent) => { if ((e.target as HTMLElement).tagName === "CANVAS") { down = true; lx = e.clientX; ly = e.clientY; } };
+    const mm = (e: PointerEvent) => {
+      if (!down) return;
+      cam.yaw -= (e.clientX - lx) * 0.006;
+      cam.pitch = Math.min(1.35, Math.max(0.12, cam.pitch + (e.clientY - ly) * 0.005));
+      lx = e.clientX; ly = e.clientY;
+    };
+    const mu = () => { down = false; };
+    const wh = (e: WheelEvent) => { cam.dist = Math.min(60, Math.max(5, cam.dist + e.deltaY * 0.02)); };
+    window.addEventListener("pointerdown", md); window.addEventListener("pointermove", mm);
+    window.addEventListener("pointerup", mu); window.addEventListener("wheel", wh, { passive: true });
+    return () => { window.removeEventListener("pointerdown", md); window.removeEventListener("pointermove", mm); window.removeEventListener("pointerup", mu); window.removeEventListener("wheel", wh); };
+  }, []);
+
+  if (!world) return null;
+  return (
+    <Canvas camera={{ fov: 60, near: 0.1, far: 1500, position: [0, 14, 30] }} dpr={[1, 2]}>
+      <color attach="background" args={["#cfe3f2"]} />
+      <fog attach="fog" args={["#cfe3f2", 120, 600]} />
+      <ambientLight intensity={1.1} />
+      <directionalLight position={[60, 100, 40]} intensity={1.6} />
+      <Campus world={world} />
+      <Player />
+    </Canvas>
+  );
+}
