@@ -43,3 +43,9 @@ Corridor shapes and door positions (replace estimated loops), lift/stair positio
 - Doors: walking into a named entrance (within 5.5 m) from outside enters the ground floor; walking into it from inside the ground floor steps you out.
 - Still estimated: floor height 4.0 m (slab to slab), ceiling 3.3 m, corridor widths, room block sizes (from published floor area), all interior colours and textures. Replaced by photo-derived values.
 - Gemini's earlier build (Gemini build/navin-prp-3d) was reviewed: its 3-courtyard floor layout does not match the verified six-wing footprint, so it is not used. Its opening counts (8 lifts, 2 common + 3 emergency stairwells, 2 cafeterias) are kept only as a cross-check for the captures.
+
+## D-ROOMS: hollow rooms, doorways, furniture, compass
+- Rooms are walled (3 m high) with a 1.2 m doorway where the line from the room centre to its corridor node crosses the wall, so routes pass through real openings. You can walk into rooms; walls collide, corridors are free.
+- Classrooms/labs get desk + chair rows (desk 1.2 x 0.6 x 0.75 m; chair 0.45 m). Lab chairs are yellow and desks light timber, taken from VIT's published lab photos (descriptions in the visual-reference manifest); classroom colours are placeholders.
+- Room size comes from published floor area x 0.7 (capped 2.4-8 m) so blocks fit the estimated ring; true sizes need the real floor plans.
+- Phone compass (button in GPS mode) turns the first-person view with you.

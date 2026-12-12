@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { useNav } from "@/state/store";
+import { enableCompass } from "@/state/useCompass";
 import { routeToNearestRestroom, routeToRoom } from "@/state/actions";
 import type { Room } from "@/engine/types";
 import Minimap from "./Minimap";
@@ -32,7 +33,7 @@ function Search() {
   const flyToRoom = (r: Room) => {
     if (!world || r.x === undefined || r.z === undefined) return;
     setLevel(r.level);
-    flyTo(r.x, r.z + 5);
+    flyTo(r.doorX ?? r.x, r.doorZ ?? r.z + 5); // stand in the corridor right outside the room
   };
 
   return (
@@ -76,7 +77,7 @@ function RoutePanel() {
 }
 
 function GpsBar() {
-  const { mode, setMode, gps, stepFree, setStepFree } = useNav();
+  const { mode, setMode, gps, stepFree, setStepFree, camMode, setCamMode, compass } = useNav();
   const msg: Record<string, string> = {
     idle: "", asking: "Waiting for GPS…", ok: `GPS ±${gps.accuracy} m`, denied: "Location permission denied; allow it in browser settings",
     unavailable: "GPS unavailable on this device", far: `You are ${gps.distM} m from PRP; showing demo spot`,
@@ -85,6 +86,8 @@ function GpsBar() {
     <div className="gpsbar">
       <button className={mode === "gps" ? "on" : ""} onClick={() => setMode(mode === "gps" ? "demo" : "gps")}>{mode === "gps" ? "Use demo mode" : "Use my GPS"}</button>
       {mode === "gps" && <span className="small">{msg[gps.status]}</span>}
+      {mode === "gps" && !compass && <button onClick={() => enableCompass()}>🧭 Use compass</button>}
+      <button onClick={() => setCamMode(camMode === "first" ? "third" : "first")}>{camMode === "first" ? "🎮 Third person" : "👁 First person"}</button>
       <button className={stepFree ? "on" : ""} onClick={() => setStepFree(!stepFree)} title="Route via lifts only">♿ Step-free</button>
       <button onClick={() => routeToNearestRestroom("F")}>Nearest 🚺</button>
       <button onClick={() => routeToNearestRestroom("M")}>Nearest 🚹</button>
@@ -93,7 +96,7 @@ function GpsBar() {
 }
 
 export default function Hud() {
-  const { mode, level, world, view, camMode, setCamMode } = useNav();
+  const { mode, level, world, view, camMode } = useNav();
   const lvl = world?.levels.find((l) => l.index === level);
   return (
     <>
@@ -101,7 +104,6 @@ export default function Hud() {
         <strong>NavIn</strong> <span className="muted">Pearl Research Park</span>
         <div className="chip">{mode === "demo" ? "Demo / Free-roam" : "GPS"}</div>
         <div className="muted small">{camMode === "first" ? "WASD walk · Shift jog · drag to look · Q/E turn · walk into an entrance to go in" : "WASD move · Shift run · drag to look · Q/E turn · wheel zoom"}</div>
-        <button className="viewbtn" onClick={() => setCamMode(camMode === "first" ? "third" : "first")}>{camMode === "first" ? "🎮 Third person" : "👁 First person"}</button>
       </header>
       <Minimap />
       <FloorSelector />

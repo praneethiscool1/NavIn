@@ -15,6 +15,7 @@ interface NavState {
   mode: "demo" | "gps";   // demo = free roam anywhere; gps = the character follows your phone
   level: number;          // selected floor index: -1 (B) .. 7
   view: "outside" | "inside"; // outside = whole building; inside = cut-away of the selected floor
+  compass: boolean;       // phone compass drives the view direction
   camMode: "first" | "third"; // first = eyes at 1.65 m, real walking pace; third = GTA-style follow camera
   stepFree: boolean;      // route via lifts only
   selected: Room | null;
@@ -32,11 +33,12 @@ interface NavState {
   setView: (v: "outside" | "inside") => void;
   setStepFree: (b: boolean) => void;
   setCamMode: (m: "first" | "third") => void;
+  setCompass: (b: boolean) => void;
   select: (r: Room | null) => void;
   flyTo: (x: number, z: number) => void;
 }
 export const useNav = create<NavState>((set, get) => ({
-  world: null, rooms: [], mode: "demo", level: 0, view: "outside", camMode: "first", stepFree: false, selected: null, teleport: null,
+  world: null, rooms: [], mode: "demo", level: 0, view: "outside", camMode: "first", compass: false, stepFree: false, selected: null, teleport: null,
   graph: null, route: null, routeNote: null, routeSteps: [], gps: { status: "idle", accuracy: null, distM: null },
   setData: (world, rooms, graph) => set({ world, rooms, graph: new Graph(graph) }),
   setMode: (mode) => set({ mode, gps: { status: mode === "gps" ? "asking" : "idle", accuracy: null, distM: null } }),
@@ -46,6 +48,7 @@ export const useNav = create<NavState>((set, get) => ({
   setView: (view) => set({ view }),
   setStepFree: (stepFree) => set({ stepFree }),
   setCamMode: (camMode) => set({ camMode }),
+  setCompass: (compass) => set({ compass }),
   select: (selected) => set({ selected }),
   flyTo: (x, z) => set({ teleport: { x, z, n: (get().teleport?.n ?? 0) + 1 } }),
 }));

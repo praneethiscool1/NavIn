@@ -39,5 +39,5 @@ export interface Room {
   dimsM: { length: number; breadth: number; tag: Tag } | null;
   flags: string[];
   // estimated placement from the generated floor layout (replaced by measured data later)
-  x?: number; z?: number; node?: string; podId?: string; posTag?: Tag;
+  x?: number; z?: number; doorX?: number; doorZ?: number; node?: string; podId?: string; posTag?: Tag;
 }

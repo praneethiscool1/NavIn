@@ -3,8 +3,9 @@ import { useMemo } from "react";
 import * as THREE from "three";
 import type { Room, World } from "@/engine/types";
 import { useNav } from "@/state/store";
-import { curtainGeo, ringGeo, roomSide } from "./geo";
+import { curtainGeo, ringGeo } from "./geo";
 import Label from "./Label";
+import Rooms from "./Rooms";
 
 // Interior look (STYLE PLACEHOLDER until corridor/finish photos arrive): each wing's floor is tinted in its map colour
 // (orange A/E, yellow C, green B/D/F), walls are translucent so rooms stay visible, and rooms are coloured by use.
@@ -37,22 +38,7 @@ export default function Interior({ world }: { world: World }) {
           {!fp && <Label text={w.wing} y={5.2} scale={7} bg={w.color} />}
         </group>
       ))}
-      {onLevel.map((r) => {
-        const side = roomSide(r.areaM2);
-        return (
-          <group key={r.node ?? r.id} position={[r.x!, 0, r.z!]}>
-            <mesh position={[0, fp ? 1.5 : 1.2, 0]}>
-              <boxGeometry args={[side, fp ? 3 : 2.4, side]} />
-              <meshStandardMaterial color={r.kind === "restroom" ? KIND_COLOR.restroom : lighten(wingColor(r.podId), r.kind === "classroom" ? 0.75 : 0.5)} transparent opacity={0.82} />
-            </mesh>
-            <mesh position={[0, fp ? 3.05 : 2.45, 0]} visible={!fp}>
-              <boxGeometry args={[side, 0.12, side]} />
-              <meshStandardMaterial color={KIND_COLOR[r.kind]} />
-            </mesh>
-            <Label text={r.kind === "restroom" ? (r.gender === "F" ? "WC F" : "WC M") : r.label.replace(/^PRP[-\s]?/, "")} y={fp ? 2.2 : 3.6} scale={fp ? 1.8 : 4.2} bg={r.kind === "restroom" ? "#00838f" : "#37474f"} />
-          </group>
-        );
-      })}
+      <Rooms rooms={onLevel} wallColor={(r) => (r.kind === "restroom" ? "#80deea" : lighten(wingColor(r.podId), 0.7))} selectedId={selected?.id} />
       {/* stairs + lift cores (positions estimated) */}
       {showPods.map(({ w }) => (
         <group key={"core" + w.podId} position={[w.clipCentroid[0], 0, w.clipCentroid[1]]}>

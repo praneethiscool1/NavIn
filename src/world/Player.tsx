@@ -4,7 +4,7 @@ import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { camera as cam, gpsPos, input, player, useNav } from "@/state/store";
 import { insideSolid, pointInPolygon } from "@/engine/geometry";
-import { roomSide } from "./geo";
+import { roomWalls, type Rect } from "./geo";
 
 const keys = new Set<string>();
 const WALK = 6, RUN = 14;      // third-person demo speeds (m/s): generous so you can cross the 200 m campus quickly
@@ -26,16 +26,17 @@ export default function Player() {
 
   // Real walls: outside you cannot walk through the building; inside you stay within its footprint and cannot walk
   // through room blocks. Each axis is tried separately so you slide along walls instead of sticking to them.
+  const walls = useRef<Rect[]>([]), wallsKey = useRef(NaN), wallsRooms = useRef<unknown>(null);
   const blocked = (x: number, z: number) => {
     const st = useNav.getState(), w = st.world; if (!w) return false;
     if (st.view === "outside") return w.buildings.some((b) => (b.role === "prp-body" || b.role === "annex" || b.role === "mgb" || b.role === "construction" || b.role === "other") && b.heightM > 2 && b.baseM < 1 && pointInPolygon(x, z, b.ring));
     const body = w.buildings.find((b) => b.role === "prp-body");
     if (body && ![[0, 0], [RADIUS, 0], [-RADIUS, 0], [0, RADIUS], [0, -RADIUS]].every(([dx, dz]) => pointInPolygon(x + dx, z + dz, body.ring))) return true;
-    for (const r of st.rooms) {
-      if (r.level !== st.level || r.x === undefined) continue;
-      const h = roomSide(r.areaM2) / 2 + RADIUS;
-      if (Math.abs(x - r.x) < h && Math.abs(z - r.z!) < h) return true;
+    if (wallsKey.current !== st.level || wallsRooms.current !== st.rooms) {
+      wallsKey.current = st.level; wallsRooms.current = st.rooms;
+      walls.current = st.rooms.filter((r) => r.level === st.level).flatMap((r) => roomWalls(r));
     }
+    for (const q of walls.current) if (Math.abs(x - q.x) < q.hx + RADIUS && Math.abs(z - q.z) < q.hz + RADIUS) return true;
     return false;
   };
   const moveWithCollision = (dx: number, dz: number) => {

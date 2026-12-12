@@ -24,7 +24,7 @@ canvas { display:block; }
 .stick-knob { width:52px; height:52px; border-radius:50%; background:#1565c0cc; pointer-events:none; }
 @media (pointer: coarse) { .stick { display:flex; } .brand .small { display:none; } }
 .err { padding:20px; color:#b00020; }
-.gpsbar { position:fixed; left:12px; top:96px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; max-width:60vw; z-index:5; }
+.gpsbar { position:fixed; left:12px; top:112px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; max-width:60vw; z-index:5; }
 .gpsbar button { padding:6px 10px; border-radius:99px; border:0; background:#fff; box-shadow:0 1px 6px #0003; cursor:pointer; font-size:12px; }
 .gpsbar button.on { background:var(--accent); color:#fff; }
 .gpsbar .small { background:#fff; padding:4px 8px; border-radius:8px; font-size:11px; }
