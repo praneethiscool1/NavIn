@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { camera as cam, input, player, useNav } from "@/state/store";
+import { camera as cam, gpsPos, input, player, useNav } from "@/state/store";
 import { insideSolid } from "@/engine/geometry";
 
 const keys = new Set<string>();
@@ -35,6 +35,16 @@ export default function Player() {
     if (keys.has("KeyS") || keys.has("ArrowDown")) iz -= 1;
     if (keys.has("KeyD") || keys.has("ArrowRight")) ix += 1;
     if (keys.has("KeyA") || keys.has("ArrowLeft")) ix -= 1;
+    const gpsMode = useNav.getState().mode === "gps";
+    if (gpsMode) {
+      // GPS mode: the character glides to where the phone says you are; keys/stick only turn the camera view.
+      if (gpsPos.valid) {
+        const dx = gpsPos.x - player.x, dz = gpsPos.z - player.z, d = Math.hypot(dx, dz);
+        if (d > 80) { player.x = gpsPos.x; player.z = gpsPos.z; snap.current = true; }
+        else if (d > 0.3) { const k = 1 - Math.exp(-dt * 3); player.x += dx * k; player.z += dz * k; player.heading = Math.atan2(dx, dz); }
+      }
+      ix = 0; iz = 0;
+    }
     const len = Math.hypot(ix, iz);
     if (len > 0.05) {
       if (len > 1) { ix /= len; iz /= len; }

@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { useNav } from "@/state/store";
+import { routeToNearestRestroom, routeToRoom } from "@/state/actions";
 import type { Room } from "@/engine/types";
 import Minimap from "./Minimap";
 import TouchStick from "./TouchStick";
@@ -45,6 +46,7 @@ function Search() {
             {selected.areaM2 ? ` · ${selected.areaM2} m²` : ""}
           </div>
           <div className="muted">Wing: {selected.wing ? `${selected.wing} (estimated)` : "unknown"}{selected.kind === "restroom" && selected.gender ? ` · ${selected.gender === "F" ? "Ladies" : "Gents"}${selected.staff ? " (staff)" : ""}` : ""}</div>
+          <button onClick={() => routeToRoom(selected)}>Route here</button>
           <button onClick={() => flyToRoom(selected)}>Fly to its entrance (demo)</button>
           <button className="ghost" onClick={() => select(null)}>Close</button>
         </div>
@@ -61,6 +63,34 @@ function Search() {
   );
 }
 
+function RoutePanel() {
+  const { route, routeNote, setRoute } = useNav();
+  if (!route && !routeNote) return null;
+  return (
+    <div className="card routecard">
+      {route && <div><b>{Math.round(route.lengthM)} m</b> · about {Math.max(1, Math.round(route.lengthM / 1.3 / 60))} min walk{route.usesInferred ? " · includes estimated connector" : ""}{route.usesUnverified ? " · indoor part unverified" : ""}</div>}
+      {routeNote && <div className="muted">{routeNote}</div>}
+      <button className="ghost" onClick={() => setRoute(null)}>Clear route</button>
+    </div>
+  );
+}
+
+function GpsBar() {
+  const { mode, setMode, gps } = useNav();
+  const msg: Record<string, string> = {
+    idle: "", asking: "Waiting for GPS…", ok: `GPS ±${gps.accuracy} m`, denied: "Location permission denied; allow it in browser settings",
+    unavailable: "GPS unavailable on this device", far: `You are ${gps.distM} m from PRP; showing demo spot`,
+  };
+  return (
+    <div className="gpsbar">
+      <button className={mode === "gps" ? "on" : ""} onClick={() => setMode(mode === "gps" ? "demo" : "gps")}>{mode === "gps" ? "Use demo mode" : "Use my GPS"}</button>
+      {mode === "gps" && <span className="small">{msg[gps.status]}</span>}
+      <button onClick={() => routeToNearestRestroom("F")}>Nearest 🚺</button>
+      <button onClick={() => routeToNearestRestroom("M")}>Nearest 🚹</button>
+    </div>
+  );
+}
+
 export default function Hud() {
   const { mode, level, world } = useNav();
   const lvl = world?.levels.find((l) => l.index === level);
@@ -68,12 +98,14 @@ export default function Hud() {
     <>
       <header className="brand">
         <strong>NavIn</strong> <span className="muted">Pearl Research Park</span>
-        <div className="chip" title="GPS positioning arrives in Phase 2">{mode === "demo" ? "Demo / Free-roam" : "GPS"}</div>
+        <div className="chip">{mode === "demo" ? "Demo / Free-roam" : "GPS"}</div>
         <div className="muted small">WASD move · Shift run · drag to look · Q/E turn · wheel zoom</div>
       </header>
       <Minimap />
       <FloorSelector />
       {level !== 0 && <div className="toast">Floor {lvl?.label}: indoor map not built yet (pilot floor is G, Phase 1)</div>}
+      <GpsBar />
+      <RoutePanel />
       <Search />
       <TouchStick />
     </>
