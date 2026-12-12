@@ -1,5 +1,6 @@
 "use client";
 import { Canvas } from "@react-three/fiber";
+import { Sky } from "@react-three/drei";
 import { useEffect } from "react";
 import { camera as cam, useNav } from "@/state/store";
 import Campus from "./Campus";
@@ -31,7 +32,9 @@ export default function Scene() {
     <Canvas camera={{ fov: 60, near: 0.1, far: 1500, position: [0, 14, 30] }} dpr={[1, 2]}>
       <color attach="background" args={["#cfe3f2"]} />
       <fog attach="fog" args={["#cfe3f2", 120, 600]} />
-      <ambientLight intensity={1.1} />
+      <Sky sunPosition={[60, 90, 40]} turbidity={4} rayleigh={1.2} />
+      <hemisphereLight args={["#ffffff", "#b9d3a4", 0.7]} />
+      <ambientLight intensity={0.8} />
       <directionalLight position={[60, 100, 40]} intensity={1.6} />
       <Campus world={world} />
       <RouteLine />

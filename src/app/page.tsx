@@ -11,6 +11,7 @@ const Scene = dynamic(() => import("@/world/Scene"), { ssr: false });
 
 export default function Home() {
   const setData = useNav((s) => s.setData);
+  const ready = useNav((s) => !!s.world);
   const [err, setErr] = useState<string | null>(null);
   useGps();
   useEffect(() => {
@@ -21,6 +22,7 @@ export default function Home() {
   return (
     <main>
       {err ? <p className="err">Could not load map data: {err}</p> : <Scene />}
+      {!ready && !err && <div className="loading"><div className="spin" /><b>NavIn</b><span>Loading Pearl Research Park…</span></div>}
       <Hud />
     </main>
   );

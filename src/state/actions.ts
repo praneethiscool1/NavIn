@@ -1,27 +1,35 @@
-import { nearestRestroomWing } from "@/engine/restroom";
+import { describeRoute, type Route, type RouteOptions } from "@/engine/graph";
+import { nearestRestroom } from "@/engine/restroom";
 import type { Room } from "@/engine/types";
 import { player, useNav } from "./store";
 
-const here = () => ({ x: player.x, z: player.z });
+function start() {
+  const st = useNav.getState();
+  const indoor = st.view === "inside";
+  const opts: RouteOptions = { accessibleOnly: st.stepFree, startIndoor: indoor };
+  return { x: player.x, z: player.z, level: indoor ? st.level : 0, indoor, opts };
+}
 
-/** Route from where the character is to a room. Indoor legs exist only for the pilot rooms; otherwise we go to the wing's entrance. */
+function finish(route: Route | null, ok: string, none: string) {
+  const st = useNav.getState();
+  if (!route) { st.setRoute(null, none); return; }
+  const lbl = (l: number) => st.world?.levels.find((v) => v.index === l)?.label ?? String(l);
+  const steps = st.graph ? describeRoute(st.graph, route, lbl) : [];
+  st.setRoute(route, ok, steps);
+}
+
+/** Route from where the character stands to a room (any floor). Positions inside are ESTIMATED until measured. */
 export function routeToRoom(r: Room) {
-  const { graph, world, setRoute } = useNav.getState();
-  if (!graph || !world) return;
-  const p = here();
-  const exact = graph.routeFrom(p.x, p.z, 0, (n) => n.id === `room:${r.label}`);
-  if (exact) { setRoute(exact, "Includes provisional indoor corridor positions (unverified until the on-campus captures)."); return; }
-  const pods = new Set(world.wings.filter((w) => r.podCandidates.includes(w.podId) || w.wing === r.wing).map((w) => w.podId));
-  const refs = new Set(world.entrances.filter((e) => e.ref && e.pod && pods.has(e.pod)).map((e) => e.ref!));
-  const toWing = refs.size ? graph.routeFrom(p.x, p.z, 0, (n) => n.kind === "entrance" && !!n.ref && refs.has(n.ref)) : null;
-  if (toWing) { setRoute(toWing, `Leads to entrance ${toWing.target.ref}. Inside the building is not mapped yet, so the last part is up to you.`); return; }
-  setRoute(null, "No walkable route found to this room's wing yet.");
+  const { graph } = useNav.getState();
+  if (!graph || !r.node) { useNav.getState().setRoute(null, "This room has no map position yet."); return; }
+  const s = start();
+  finish(graph.routeFrom(s.x, s.z, s.level, (n) => n.id === r.node, s.opts), "Room positions inside are estimated until the building is measured.", "No walkable route found" + (useNav.getState().stepFree ? " (step-free mode on: no lift connection?)" : "") + ".");
 }
 
 export function routeToNearestRestroom(gender: "F" | "M") {
-  const { graph, world, rooms, setRoute } = useNav.getState();
-  if (!graph || !world) return;
-  const pick = nearestRestroomWing(graph, world, rooms, here(), 0, gender);
-  if (!pick) { setRoute(null, "No ground-floor restroom data found for that."); return; }
-  setRoute(pick.route, `Nearest ${gender === "F" ? "ladies" : "gents"} restroom on the ground floor is in wing ${pick.wing} (entrance ${pick.entranceRef}). Exact position inside the wing is not mapped yet.`);
+  const { graph } = useNav.getState();
+  if (!graph) return;
+  const s = start();
+  const route = nearestRestroom(graph, s, s.level, s.indoor, gender, s.opts);
+  finish(route, `Nearest ${gender === "F" ? "ladies" : "gents"} restroom (position estimated, may be on another floor).`, "No restroom found.");
 }

@@ -26,3 +26,10 @@ export function nearestRestroomWing(
   }
   return best;
 }
+
+/** Nearest restroom with an (estimated) position, any floor; stairs/lift penalties decide whether another floor is worth it. */
+export function nearestRestroom(
+  graph: Graph, from: { x: number; z: number }, level: number, indoor: boolean, gender: "F" | "M", opts: import("./graph").RouteOptions = {}, includeStaff = false,
+): Route | null {
+  return graph.routeFrom(from.x, from.z, level, (n) => n.kind === "restroom" && n.gender === gender && (includeStaff || !n.staff), { ...opts, startIndoor: indoor });
+}
