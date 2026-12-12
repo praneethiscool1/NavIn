@@ -19,3 +19,6 @@ export function curtainGeo(ring: XZ[], h: number) {
 
 /** Deterministic pseudo-random numbers so trees land in the same places every run. */
 export function rng(seed: number) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+
+/** Side length (m) of a room's block: from its published floor area, kept between 2.4 and 8 m. */
+export const roomSide = (areaM2: number | null) => Math.min(8, Math.max(2.4, Math.sqrt(areaM2 ?? 20) * 0.7));
