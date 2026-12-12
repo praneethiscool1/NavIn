@@ -1,0 +1,26 @@
+:root { --ink:#1b2430; --muted:#5f6b7a; --card:rgba(255,255,255,.92); --accent:#1565c0; }
+* { box-sizing: border-box; }
+html, body { margin:0; height:100%; overflow:hidden; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:#cfe3f2; overscroll-behavior:none; }
+main { position:fixed; inset:0; touch-action:none; }
+canvas { display:block; }
+.muted { color:var(--muted); } .small { font-size:11px; margin-top:4px; }
+.brand { position:fixed; top:12px; left:12px; padding:10px 12px; background:var(--card); border-radius:12px; box-shadow:0 2px 12px #0002; max-width:min(60vw,330px); }
+.chip { display:inline-block; margin-left:8px; padding:2px 8px; border-radius:99px; background:var(--accent); color:#fff; font-size:11px; }
+.minimap { position:fixed; top:12px; right:12px; border-radius:12px; box-shadow:0 2px 12px #0003; border:2px solid #fff; }
+.floors { position:fixed; right:12px; top:50%; transform:translateY(-35%); display:flex; flex-direction:column; gap:4px; background:var(--card); padding:6px; border-radius:12px; box-shadow:0 2px 12px #0002; }
+.floors button { width:36px; height:32px; border:0; border-radius:8px; background:#eef2f6; font-weight:600; cursor:pointer; }
+.floors button.on { background:var(--accent); color:#fff; }
+.toast { position:fixed; top:64px; left:50%; transform:translateX(-50%); background:#263238; color:#fff; padding:8px 12px; border-radius:10px; font-size:13px; }
+.search { position:fixed; left:50%; bottom:14px; transform:translateX(-50%); width:min(92vw,520px); display:flex; flex-direction:column-reverse; gap:6px; }
+.search input { width:100%; padding:12px 14px; border-radius:12px; border:0; font-size:16px; box-shadow:0 2px 12px #0003; }
+.search ul { list-style:none; margin:0; padding:4px; background:var(--card); border-radius:12px; box-shadow:0 2px 12px #0003; }
+.search li button { width:100%; text-align:left; border:0; background:none; padding:8px; border-radius:8px; cursor:pointer; font-size:14px; }
+.search li button:hover { background:#eef2f6; }
+.card { background:var(--card); padding:10px 12px; border-radius:12px; box-shadow:0 2px 12px #0003; font-size:14px; }
+.card button { margin:8px 6px 0 0; padding:6px 10px; border-radius:8px; border:0; background:var(--accent); color:#fff; cursor:pointer; }
+.card button.ghost { background:#e3e8ee; color:var(--ink); }
+.pin-label { background:#0b1b2b; color:#fff; font-size:12px; font-weight:700; padding:1px 6px; border-radius:6px; pointer-events:none; }
+.stick { display:none; position:fixed; left:22px; bottom:90px; width:120px; height:120px; border-radius:50%; background:#ffffff66; border:2px solid #ffffffaa; align-items:center; justify-content:center; touch-action:none; }
+.stick-knob { width:52px; height:52px; border-radius:50%; background:#1565c0cc; pointer-events:none; }
+@media (pointer: coarse) { .stick { display:flex; } .brand .small { display:none; } }
+.err { padding:20px; color:#b00020; }

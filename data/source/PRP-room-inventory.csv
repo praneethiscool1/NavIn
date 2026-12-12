@@ -1,0 +1,532 @@
+﻿level,block_label,room_label,school,use,length_printed,breadth_printed,area_sqft,area_m2,source_line,flags
+-1,PRP Block-1,B01,,Male Green Room,,,151.13,14.04,244,
+-1,PRP Block-1,B02,,Female Green Room,,,142.41,13.23,245,
+-1,PRP Block-1,B03,,Female toilets,,,162.75,15.12,246,
+-1,PRP Block-1,B04 to B07,,Gallery (Auditorium),,,1762.17,163.71,247,
+-1,PRP Block-1,B08,,VIP Waiting room,,,302.68,28.12,248,
+-1,PRP Block-1,B09,,Store room,,,98.81,9.18,249,
+-1,PRP Block-1,B10,,Male toilets,,,143.38,13.32,250,
+-1,PRP Block-1,B11,,Electrical room,,,136.89,12.717,251,
+-1,PRP Block-1,B12,,Electrical room,,,136.89,12.717,252,
+0,PRP Block-1,G01,,Ladies Toilet,,,368.83,34.27,255,
+0,PRP Block-1,G02,,Gents Toilet,,,556.98,51.75,256,
+0,PRP Block-1,G03,SCOPE,Class Room,7.7,11.9,919,85.5,257,linear_units_unresolved
+0,PRP Block-1,G04,SAS,M.Sc Chemistry Lab,7.7,11.9,919,85.5,258,linear_units_unresolved
+0,PRP Block-1,G05,,Electrical room,7.7,11.9,919,85.5,259,linear_units_unresolved
+0,PRP Block-1,G06,SCOPE,Class Room,7.7,11.9,919,85.5,260,linear_units_unresolved
+0,PRP Block-1,G07,SAS,B.Tech Chemistry Lab,15.6,15.4,2586,240,261,linear_units_unresolved
+0,PRP Block-1,G08,SCOPE,Class Room,7.7,11.9,919,85.5,262,linear_units_unresolved
+0,PRP Block-1,G09,,Cafeteria,7.7,11.9,919,85.5,263,linear_units_unresolved
+0,PRP Block-1,G10,SCOPE,Class Room,7.7,11.9,919,85.5,264,linear_units_unresolved
+0,PRP Block-1,G11,,Faculty Cabin,7.7,11.9,919,85.5,265,linear_units_unresolved
+0,PRP Block-1,G11-A,,,,,65,6.05,266,short_source_row
+0,PRP Block-1,G11-B,,,,,65,6.05,267,short_source_row
+0,PRP Block-1,G11-C,,,,,65,6.05,268,short_source_row
+0,PRP Block-1,G11-D,,,,,65,6.05,269,short_source_row
+0,PRP Block-1,G11-E,,,,,65,6.05,270,short_source_row
+0,PRP Block-1,G11-F,,,,,65,6.05,271,short_source_row
+0,PRP Block-1,G11-G,,,,,65,6.05,272,short_source_row
+0,PRP Block-1,G12,,Female Staff Toilet,,,72,6.7,273,
+0,PRP Block-1,G13,,Male Staff Toilet,,,44,4.09,274,
+0,PRP Block-1,G14,Scope,Scope School Office,,,65,6.05,275,
+0,PRP Block-1,G15,CEE,Clean Environment Engineering Lab,7.7,11.9,919,85.5,276,linear_units_unresolved
+0,PRP Block-1,G16,CEE,Clean Environment Engineering Lab,7.7,11.9,919,85.5,277,linear_units_unresolved
+0,PRP Block-1,G17,SAS,B.Tech Physics Lab,15.6,15.4,2586,240,278,linear_units_unresolved
+0,PRP Block-1,G18,SAS,M.Sc Physics Lab,7.7,11.9,919,85.5,279,linear_units_unresolved
+0,PRP Block-1,G19,,Faculty Cabin,7.7,11.9,919,85.5,280,linear_units_unresolved
+0,PRP Block-1,G19-A,,,,,65,6.05,281,short_source_row
+0,PRP Block-1,G19-B,,,,,65,6.05,282,short_source_row
+0,PRP Block-1,G19-C,,,,,65,6.05,283,short_source_row
+0,PRP Block-1,G19-D,,,,,65,6.05,284,short_source_row
+0,PRP Block-1,G19-E,,,,,65,6.05,285,short_source_row
+0,PRP Block-1,G19-F,,,,,65,6.05,286,short_source_row
+0,PRP Block-1,G19-G,,,,,65,6.05,287,short_source_row
+0,PRP Block-1,G20,,Faculty Cabin,7.7,11.9,919,85.5,288,linear_units_unresolved
+0,PRP Block-1,G20-A,,,,,65,6.05,289,short_source_row
+0,PRP Block-1,G20-B,,,,,65,6.05,290,short_source_row
+0,PRP Block-1,G20-C,,,,,65,6.05,291,short_source_row
+0,PRP Block-1,G20-D,,,,,65,6.05,292,short_source_row
+0,PRP Block-1,G20-E,,,,,65,6.05,293,short_source_row
+0,PRP Block-1,G20-F,,,,,65,6.05,294,short_source_row
+0,PRP Block-1,G20-G,,,,,65,6.05,295,short_source_row
+0,PRP Block-1,G21,SCOPE,Class Room,7.7,11.9,919,85.5,296,linear_units_unresolved
+0,PRP Block-1,G22,,Cafeteria,7.7,11.9,919,85.5,297,linear_units_unresolved
+0,PRP Block-1,G23,SCOPE,Class Room,7.7,11.9,919,85.5,298,linear_units_unresolved
+0,PRP Block-1,G24,,Electrical room,7.7,11.9,919,85.5,299,linear_units_unresolved
+0,PRP Block-1,G25,SCOPE,Class Room,7.7,11.9,919,85.5,300,linear_units_unresolved
+0,PRP Block-1,G26,SCOPE,Class Room,7.7,11.9,919,85.5,301,linear_units_unresolved
+0,PRP Block-1,G27,,Gents Toilet,,,368.83,34.27,302,
+0,PRP Block-1,G28,,Ladies Toilet,,,556.98,51.75,303,
+0,PRP Block-2,G31,SCOPE,Class Room,7.57,11.8,962,89.44,304,linear_units_unresolved
+0,PRP Block-2,G32,SCOPE,Class Room,7.57,11.8,962,89.44,305,linear_units_unresolved
+0,PRP Block-2,G33,SCOPE,Class Room,7.57,11.8,962,89.44,306,linear_units_unresolved
+0,PRP Block-2,G34,SCOPE,Class Room,7.57,11.8,962,89.44,307,linear_units_unresolved
+0,PRP Block-2,G35,,Female Staff Toilet,3,5,161,15,308,linear_units_unresolved
+0,PRP Block-2,G36,,Male Staff Toilet,3.6,2.55,99,9.18,309,linear_units_unresolved
+0,PRP Block-2,G37,,Faculty Cabin,7.7,11.9,919,85.5,310,linear_units_unresolved
+0,PRP Block-2,G37-A,,,,,65,6.05,311,short_source_row
+0,PRP Block-2,G37-B,,,,,65,6.05,312,short_source_row
+0,PRP Block-2,G37-C,,,,,65,6.05,313,short_source_row
+0,PRP Block-2,G37-D,,,,,65,6.05,314,short_source_row
+0,PRP Block-2,G37-E,,,,,65,6.05,315,short_source_row
+0,PRP Block-2,G37-F,,,,,65,6.05,316,short_source_row
+0,PRP Block-2,G37-G,,,,,65,6.05,317,short_source_row
+0,PRP Block-2,G37-H,,,,,65,6.05,318,short_source_row
+1,PRP Block-1,101,,Ladies Toilet,,,368.83,34.27,321,
+1,PRP Block-1,102,,Gents Toilet,,,556.98,51.75,322,
+1,PRP Block-1,103,,Electrical room,,,150,14,323,
+1,PRP Block-1,104,SCOPE,Class Room,7.7,11.9,919,85.5,324,linear_units_unresolved
+1,PRP Block-1,105,SCOPE,Class Room,7.7,11.9,919,85.5,325,linear_units_unresolved
+1,PRP Block-1,106,CTS,PRP Block Main Server Room,7.7,11.9,919,85.5,326,linear_units_unresolved
+1,PRP Block-1,107,SCOPE,Class Room,7.7,11.9,919,85.5,327,linear_units_unresolved
+1,PRP Block-1,108,SENSE,Computer Lab,15.6,15.4,2586,240,328,linear_units_unresolved
+1,PRP Block-1,109,SCOPE,Class Room,7.7,11.9,919,85.5,329,linear_units_unresolved
+1,PRP Block-1,110,SCOPE,Class Room,7.7,11.9,919,85.5,330,linear_units_unresolved
+1,PRP Block-1,111,SCOPE,Class Room,7.7,11.9,919,85.5,331,linear_units_unresolved
+1,PRP Block-1,112,SCOPE,Class Room,7.7,11.9,919,85.5,332,linear_units_unresolved
+1,PRP Block-1,113,,Female Staff Toilet,,,72,6.7,333,
+1,PRP Block-1,114,,Male Staff Toilet,,,44,4.09,334,
+1,PRP Block-1,115,SCOPE,Class Room,7.7,11.9,919,85.5,335,linear_units_unresolved
+1,PRP Block-1,116,SCOPE,Class Room,7.7,11.9,919,85.5,336,linear_units_unresolved
+1,PRP Block-1,117,SCOPE,Full Stack Developement Lab,12,14,1808,168,337,linear_units_unresolved
+1,PRP Block-1,117-A,SCOPE,Data Science Lab,12,14,1808,168,338,linear_units_unresolved
+1,PRP Block-1,118-A,SCOPE,Big Data Analytics Lab,12,14,1808,168,339,linear_units_unresolved
+1,PRP Block-1,118,SCOPE,Block Chain Technology Lab,12,14,1808,168,340,linear_units_unresolved
+1,PRP Block-1,119,SAS,Mat Lab-1,15.6,15.4,2586,240,341,linear_units_unresolved
+1,PRP Block-1,120,SCOPE,Class Room,7.7,11.9,919,85.5,342,linear_units_unresolved
+1,PRP Block-1,121,,Faculty Cabin,7.7,11.9,919,85.5,343,linear_units_unresolved
+1,PRP Block-1,121-A,,,,,65,6.05,344,short_source_row
+1,PRP Block-1,121-B,,,,,65,6.05,345,short_source_row
+1,PRP Block-1,121-C,,,,,65,6.05,346,short_source_row
+1,PRP Block-1,121-D,,,,,65,6.05,347,short_source_row
+1,PRP Block-1,121-E,,,,,65,6.05,348,short_source_row
+1,PRP Block-1,121-F,,,,,65,6.05,349,short_source_row
+1,PRP Block-1,121-G,,,,,65,6.05,350,short_source_row
+1,PRP Block-1,121-H,,,,,65,6.05,351,short_source_row
+1,PRP Block-1,122,SCOPE,Class Room,7.7,11.9,916,85.17,352,linear_units_unresolved
+1,PRP Block-1,123,SCOPE,Class Room,7.7,11.9,916,85.17,353,linear_units_unresolved
+1,PRP Block-1,124,SCOPE,Class Room,7.7,11.9,916,85.17,354,linear_units_unresolved
+1,PRP Block-1,125,SCOPE,Class Room,7.7,11.9,916,85.17,355,linear_units_unresolved
+1,PRP Block-1,126,SCOPE,Class Room,7.7,11.9,916,85.17,356,linear_units_unresolved
+1,PRP Block-1,127,SCOPE,Class Room,7.7,11.9,916,85.17,357,linear_units_unresolved
+1,PRP Block-1,128,SCOPE,Class Room,7.7,11.9,916,85.17,358,linear_units_unresolved
+1,PRP Block-1,129,,Electrical room,,,150,14,359,
+1,PRP Block-1,130,,Gents Toilet,,,556.98,51.75,360,
+1,PRP Block-1,131,,Ladies Toilet,,,368.83,34.27,361,
+1,PRP Block-2,134,SCOPE,Class Room,7.57,11.8,962,89.44,362,linear_units_unresolved
+1,PRP Block-2,135,SCOPE,Computer Lab,7.57,11.8,962,89.44,363,linear_units_unresolved
+1,PRP Block-2,136,SCOPE,Computer Lab,7.57,11.8,962,89.44,364,linear_units_unresolved
+1,PRP Block-2,137,SCOPE,Computer Lab,7.57,11.8,962,89.44,365,linear_units_unresolved
+1,PRP Block-2,138,SCOPE,Computer Lab,7.57,11.8,962,89.44,366,linear_units_unresolved
+1,PRP Block-2,139,,Female Staff Toilet,3,5,161,15,367,linear_units_unresolved
+1,PRP Block-2,140,,Male Staff Toilet,3.6,2.55,99,9.18,368,linear_units_unresolved
+1,PRP Block-2,141,,Faculty Cabin,7.7,11.9,916,85.17,369,linear_units_unresolved
+1,PRP Block-2,141-A,,,,,65,6.05,370,short_source_row
+1,PRP Block-2,141-B,,,,,65,6.05,371,short_source_row
+1,PRP Block-2,141-C,,,,,65,6.05,372,short_source_row
+1,PRP Block-2,141-D,,,,,65,6.05,373,short_source_row
+1,PRP Block-2,141-E,,,,,65,6.05,374,short_source_row
+1,PRP Block-2,141-F,,,,,65,6.05,375,short_source_row
+1,PRP Block-2,141-G,,,,,65,6.05,376,short_source_row
+1,PRP Block-2,141-H,,,,,65,6.05,377,short_source_row
+2,PRP Block-1,201,,Ladies Toilet,,,368.83,34.27,380,
+2,PRP Block-1,202,,Gents Toilet,,,556.98,51.75,381,
+2,PRP Block-1,203,,Electrical room,,,150,14,382,
+2,PRP Block-1,204,SCOPE,Class Room,7.7,11.9,905,84.19,383,linear_units_unresolved
+2,PRP Block-1,205,,Students Councelling Room,,,460,43,384,
+2,PRP Block-1,206,,Resting Room for Ladies,,,460,43,385,
+2,PRP Block-1,207,SCOPE,Class Room,7.7,11.9,905,84.19,386,linear_units_unresolved
+2,PRP Block-1,208,,Faculty Cabin,15.6,15.4,2586,240,387,linear_units_unresolved
+2,PRP Block-1,208-A,,,,,65,6.05,388,short_source_row
+2,PRP Block-1,208-B,,,,,65,6.05,389,short_source_row
+2,PRP Block-1,208-C,,,,,65,6.05,390,short_source_row
+2,PRP Block-1,208-D,,,,,65,6.05,391,short_source_row
+2,PRP Block-1,208-E,,,,,65,6.05,392,short_source_row
+2,PRP Block-1,208-F,,,,,65,6.05,393,short_source_row
+2,PRP Block-1,208-G,,,,,65,6.05,394,short_source_row
+2,PRP Block-1,208-H,,,,,65,6.05,395,short_source_row
+2,PRP Block-1,208-I,,,,,65,6.05,396,short_source_row
+2,PRP Block-1,208-J,,,,,65,6.05,397,short_source_row
+2,PRP Block-1,208-K,,,,,65,6.05,398,short_source_row
+2,PRP Block-1,208-L,,,,,65,6.05,399,short_source_row
+2,PRP Block-1,208-M,,,,,65,6.05,400,short_source_row
+2,PRP Block-1,208-N,,,,,65,6.05,401,short_source_row
+2,PRP Block-1,208-O,,,,,65,6.05,402,short_source_row
+2,PRP Block-1,208-P,,,,,65,6.05,403,short_source_row
+2,PRP Block-1,209,SCOPE,Class Room,7.7,11.9,905,84.19,404,linear_units_unresolved
+2,PRP Block-1,210,SCOPE,Class Room,7.7,11.9,905,84.19,405,linear_units_unresolved
+2,PRP Block-1,211,,Female Staff Toilet,,,72,6.7,406,
+2,PRP Block-1,212,,Male Staff Toilet,,,44,4.09,407,
+2,PRP Block-1,213,,Faculty Cabin,15.6,15.4,2586,240,408,linear_units_unresolved
+2,PRP Block-1,213-A,,,,,65,6.05,409,short_source_row
+2,PRP Block-1,213-B,,,,,65,6.05,410,short_source_row
+2,PRP Block-1,213-C,,,,,65,6.05,411,short_source_row
+2,PRP Block-1,213-D,,,,,65,6.05,412,short_source_row
+2,PRP Block-1,213-E,,,,,65,6.05,413,short_source_row
+2,PRP Block-1,213-F,,,,,65,6.05,414,short_source_row
+2,PRP Block-1,213-G,,,,,65,6.05,415,short_source_row
+2,PRP Block-1,213-H,,,,,65,6.05,416,short_source_row
+2,PRP Block-1,214,SCOPE,Class Room,7.7,11.9,905,84.19,417,linear_units_unresolved
+2,PRP Block-1,215,,Faculty Cabin,15.6,15.4,2586,240,418,linear_units_unresolved
+2,PRP Block-1,215-A,,,,,65,6.05,419,short_source_row
+2,PRP Block-1,215-B,,,,,65,6.05,420,short_source_row
+2,PRP Block-1,215-B,,,,,65,6.05,421,short_source_row
+2,PRP Block-1,215-C,,,,,65,6.05,422,short_source_row
+2,PRP Block-1,215-D,,,,,65,6.05,423,short_source_row
+2,PRP Block-1,215-E,,,,,65,6.05,424,short_source_row
+2,PRP Block-1,215-F,,,,,65,6.05,425,short_source_row
+2,PRP Block-1,216,SCOPE,SEED Lab (Samsung Lab),17.6,21,3978,369.6,426,linear_units_unresolved
+2,PRP Block-1,217,,Faculty Cabin,17.6,21,3978,369.6,427,linear_units_unresolved
+2,PRP Block-1,217-1,,,,,65,6.05,428,short_source_row
+2,PRP Block-1,217-2,,,,,65,6.05,429,short_source_row
+2,PRP Block-1,217-3,,,,,65,6.05,430,short_source_row
+2,PRP Block-1,217-4,,,,,65,6.05,431,short_source_row
+2,PRP Block-1,217-5,,,,,65,6.05,432,short_source_row
+2,PRP Block-1,217-6,,,,,65,6.05,433,short_source_row
+2,PRP Block-1,217-7,,,,,65,6.05,434,short_source_row
+2,PRP Block-1,217-8,,,,,65,6.05,435,short_source_row
+2,PRP Block-1,217-9,,,,,65,6.05,436,short_source_row
+2,PRP Block-1,217-10,,,,,65,6.05,437,short_source_row
+2,PRP Block-1,217-11,,,,,65,6.05,438,short_source_row
+2,PRP Block-1,217-12,,,,,65,6.05,439,short_source_row
+2,PRP Block-1,217-13,,,,,65,6.05,440,short_source_row
+2,PRP Block-1,217-14,,,,,65,6.05,441,short_source_row
+2,PRP Block-1,217-15,,,,,65,6.05,442,short_source_row
+2,PRP Block-1,217-16,,,,,65,6.05,443,short_source_row
+2,PRP Block-1,217-17,,,,,65,6.05,444,short_source_row
+2,PRP Block-1,217-18,,,,,65,6.05,445,short_source_row
+2,PRP Block-1,217-19,,,,,65,6.05,446,short_source_row
+2,PRP Block-1,217-20,,,,,65,6.05,447,short_source_row
+2,PRP Block-1,217-21,,,,,65,6.05,448,short_source_row
+2,PRP Block-1,217-22,,,,,65,6.05,449,short_source_row
+2,PRP Block-1,217-23,,,,,65,6.05,450,short_source_row
+2,PRP Block-1,217-24,,,,,65,6.05,451,short_source_row
+2,PRP Block-1,217-25,,,,,65,6.05,452,short_source_row
+2,PRP Block-1,217-26,,,,,65,6.05,453,short_source_row
+2,PRP Block-1,217-27,,,,,65,6.05,454,short_source_row
+2,PRP Block-1,217-28,,,,,65,6.05,455,short_source_row
+2,PRP Block-1,217-29,,,,,65,6.05,456,short_source_row
+2,PRP Block-1,218,,Faculty Cabin,17.6,21,3978,369.6,457,linear_units_unresolved
+2,PRP Block-1,218-A,,,,,65,6.05,458,short_source_row
+2,PRP Block-1,218-B,,,,,65,6.05,459,short_source_row
+2,PRP Block-1,218-C,,,,,65,6.05,460,short_source_row
+2,PRP Block-1,218-D,,,,,65,6.05,461,short_source_row
+2,PRP Block-1,218-E,,,,,65,6.05,462,short_source_row
+2,PRP Block-1,218-F,,,,,65,6.05,463,short_source_row
+2,PRP Block-1,218-G,,,,,65,6.05,464,short_source_row
+2,PRP Block-1,218-H,,,,,65,6.05,465,short_source_row
+2,PRP Block-1,218-I,,,,,65,6.05,466,short_source_row
+2,PRP Block-1,218-J,,,,,65,6.05,467,short_source_row
+2,PRP Block-1,218-K,,,,,65,6.05,468,short_source_row
+2,PRP Block-1,218-L,,,,,65,6.05,469,short_source_row
+2,PRP Block-1,218-M,,,,,65,6.05,470,short_source_row
+2,PRP Block-1,218-N,,,,,65,6.05,471,short_source_row
+2,PRP Block-1,218-O,,,,,65,6.05,472,short_source_row
+2,PRP Block-1,218-P,,,,,65,6.05,473,short_source_row
+2,PRP Block-1,219,SCOPE,Class Room,7.7,11.9,905,84.19,474,linear_units_unresolved
+2,PRP Block-1,220,SCOPE,Class Room,7.7,11.9,905,84.19,475,linear_units_unresolved
+2,PRP Block-1,221,SCOPE,Class Room,7.7,11.9,905,84.19,476,linear_units_unresolved
+2,PRP Block-1,222,SAS,Mat Lab-2,15.6,15.4,2586,240,477,linear_units_unresolved
+2,PRP Block-1,223,SCOPE,Class Room,7.7,11.9,905,84.19,478,linear_units_unresolved
+2,PRP Block-1,224,SCOPE,Class Room,7.7,11.9,905,84.19,479,linear_units_unresolved
+2,PRP Block-1,225,,Electrical room,,,150,14,480,
+2,PRP Block-1,226,,Gents Toilet,,,556.98,51.75,481,
+2,PRP Block-1,227,,Ladies Toilet,,,368.83,34.27,482,
+2,PRP Block-2,231,SCOPE,Computer Lab,9.3,9.95,1035,96.28,483,linear_units_unresolved
+2,PRP Block-2,232,SCOPE,Computer Lab,9.3,9.95,1035,96.28,484,linear_units_unresolved
+2,PRP Block-2,233,SCOPE,Computer Lab,9.3,9.95,1035,96.28,485,linear_units_unresolved
+2,PRP Block-2,234,SCOPE,Computer Lab,9.3,9.95,1035,96.28,486,linear_units_unresolved
+2,PRP Block-2,235,,Female Staff Toilet,3,5,161,15,487,linear_units_unresolved
+2,PRP Block-2,236,,Male Staff Toilet,3.6,2.55,99,9.18,488,linear_units_unresolved
+2,PRP Block-2,238,SCOPE,Class Room,9.3,9.95,1035,96.28,489,linear_units_unresolved
+2,PRP Block-2,238A,SCOPE,Class Room,7.48,11.9,1035,96.28,490,linear_units_unresolved
+2,PRP Block-2,267,SCOPE,Class Room,7.5,11.8,953,88.62,491,linear_units_unresolved
+2,PRP Block-2,268,SCOPE,Class Room,7.5,11.8,953,88.62,492,linear_units_unresolved
+2,PRP Block-2,269,,Female toilets,4.45,5.95,285,26.48,493,linear_units_unresolved
+2,PRP Block-2,270,,Female Staff Toilet,2.95,1.585,50,4.68,494,linear_units_unresolved
+2,PRP Block-2,271,,Male Staff Toilet,2.95,1.585,50,4.68,495,linear_units_unresolved
+2,PRP Block-2,272,,Electrical room,2.5,2.5,67,6.25,496,linear_units_unresolved
+2,PRP Block-2,273,,Male toilets,4.45,5.95,285,26.48,497,linear_units_unresolved
+2,PRP Block-2,274,SCOPE,Class Room,7.5,11.8,953,88.62,498,linear_units_unresolved
+2,PRP Block-2,275,SCOPE,Class Room,7.5,11.8,953,88.62,499,linear_units_unresolved
+3,PRP Block-1,301,,Ladies Toilet,,,368.83,34.27,502,
+3,PRP Block-1,302,,Gents Toilet,,,556.98,51.75,503,
+3,PRP Block-1,303,,Electrical room,,,150,14,504,
+3,PRP Block-1,304,SCOPE,Class Room,7.7,11.9,905,84.19,505,linear_units_unresolved
+3,PRP Block-1,305,SELECT,Smart Building Smart Factory(Shneider Lab),7.7,11.9,905,84.19,506,linear_units_unresolved
+3,PRP Block-1,306,SCOPE,Class Room,7.7,11.9,905,84.19,507,linear_units_unresolved
+3,PRP Block-1,307,,Faculty Cabin,15.6,15.4,2586,240,508,linear_units_unresolved
+3,PRP Block-2,307-A,,,,,65,6.05,509,short_source_row|block_label_sequence_needs_check
+3,PRP Block-3,307-B,,,,,65,6.05,510,short_source_row|block_label_sequence_needs_check
+3,PRP Block-4,307-C,,,,,65,6.05,511,short_source_row|block_label_sequence_needs_check
+3,PRP Block-5,307-D,,,,,65,6.05,512,short_source_row|block_label_sequence_needs_check
+3,PRP Block-6,307-E,,,,,65,6.05,513,short_source_row|block_label_sequence_needs_check
+3,PRP Block-7,307-F,,,,,65,6.05,514,short_source_row|block_label_sequence_needs_check
+3,PRP Block-8,307-G,,,,,65,6.05,515,short_source_row|block_label_sequence_needs_check
+3,PRP Block-9,307-H,,,,,65,6.05,516,short_source_row|block_label_sequence_needs_check
+3,PRP Block-10,307-I,,,,,65,6.05,517,short_source_row|block_label_sequence_needs_check
+3,PRP Block-11,307-J,,,,,65,6.05,518,short_source_row|block_label_sequence_needs_check
+3,PRP Block-12,307-K,,,,,65,6.05,519,short_source_row|block_label_sequence_needs_check
+3,PRP Block-13,307-L,,,,,65,6.05,520,short_source_row|block_label_sequence_needs_check
+3,PRP Block-14,307-M,,,,,65,6.05,521,short_source_row|block_label_sequence_needs_check
+3,PRP Block-15,307-N,,,,,65,6.05,522,short_source_row|block_label_sequence_needs_check
+3,PRP Block-16,307-O,,,,,65,6.05,523,short_source_row|block_label_sequence_needs_check
+3,PRP Block-17,307-P,,,,,65,6.05,524,short_source_row|block_label_sequence_needs_check
+3,PRP Block-1,308,SCOPE,Class Room,7.7,11.9,905,84.19,525,linear_units_unresolved
+3,PRP Block-1,309,SCOPE,Class Room,7.7,11.9,905,84.19,526,linear_units_unresolved
+3,PRP Block-1,310,,Female Staff Toilet,,,72,6.7,527,
+3,PRP Block-1,311,,Male Staff Toilet,,,44,4.09,528,
+3,PRP Block-1,312,,Faculty Cabin,7.7,11.9,905,84.19,529,linear_units_unresolved
+3,PRP Block-1,312-A,,,,,65,6.05,530,short_source_row
+3,PRP Block-1,312-B,,,,,65,6.05,531,short_source_row
+3,PRP Block-1,312-C,,,,,65,6.05,532,short_source_row
+3,PRP Block-1,312-D,,,,,65,6.05,533,short_source_row
+3,PRP Block-1,312-E,,,,,65,6.05,534,short_source_row
+3,PRP Block-1,312-F,,,,,65,6.05,535,short_source_row
+3,PRP Block-1,312-G,,,,,65,6.05,536,short_source_row
+3,PRP Block-1,312-H,,,,,65,6.05,537,short_source_row
+3,PRP Block-1,313,SCOPE,Class Room,7.7,11.9,905,84.19,538,linear_units_unresolved
+3,PRP Block-1,314,,Faculty Cabin,7.7,11.9,905,84.19,539,linear_units_unresolved
+3,PRP Block-1,314-A,,,,,65,6.05,540,short_source_row
+3,PRP Block-1,314-B,,,,,65,6.05,541,short_source_row
+3,PRP Block-1,314-C,,,,,65,6.05,542,short_source_row
+3,PRP Block-1,314-D,,,,,65,6.05,543,short_source_row
+3,PRP Block-1,314-E,,,,,65,6.05,544,short_source_row
+3,PRP Block-1,314-F,,,,,65,6.05,545,short_source_row
+3,PRP Block-1,314-G,,,,,65,6.05,546,short_source_row
+3,PRP Block-1,315-P,SELECT,Funded Project Lab,8.1,4.6,401,37.26,547,linear_units_unresolved
+3,PRP Block-1,315-Q,SITE,Funded Project Lab,4.6,6.3,312,28.98,548,linear_units_unresolved
+3,PRP Block-1,315-R,SELECT,International Innovation Council Lab,7.7,7.2,597,55.44,549,linear_units_unresolved
+3,PRP Block-1,316,,Faculty Cabin,7.7,11.9,905,84.19,550,linear_units_unresolved
+3,PRP Block-1,316-A,,,,,65,6.05,551,short_source_row
+3,PRP Block-1,316-B,,,,,65,6.05,552,short_source_row
+3,PRP Block-1,316-C,,,,,65,6.05,553,short_source_row
+3,PRP Block-1,316-D,,,,,65,6.05,554,short_source_row
+3,PRP Block-1,316-E,,,,,65,6.05,555,short_source_row
+3,PRP Block-1,316-F,,,,,65,6.05,556,short_source_row
+3,PRP Block-1,316-G,,,,,65,6.05,557,short_source_row
+3,PRP Block-1,316-H,,,,,65,6.05,558,short_source_row
+3,PRP Block-1,317,,Faculty Cabin,7.7,11.9,905,84.19,559,linear_units_unresolved
+3,PRP Block-1,317-A,,,,,65,6.05,560,short_source_row
+3,PRP Block-1,317-B,,,,,65,6.05,561,short_source_row
+3,PRP Block-1,317-C,,,,,65,6.05,562,short_source_row
+3,PRP Block-1,317-D,,,,,65,6.05,563,short_source_row
+3,PRP Block-1,317-E,,,,,65,6.05,564,short_source_row
+3,PRP Block-1,317-F,,,,,65,6.05,565,short_source_row
+3,PRP Block-1,317-G,,,,,65,6.05,566,short_source_row
+3,PRP Block-1,317-H,,,,,65,6.05,567,short_source_row
+3,PRP Block-1,318,SCOPE,Class Room,7.7,11.9,905,84.19,568,linear_units_unresolved
+3,PRP Block-1,319,SCOPE,Class Room,7.7,11.9,905,84.19,569,linear_units_unresolved
+3,PRP Block-1,320,SCOPE,Class Room,7.7,11.9,905,84.19,570,linear_units_unresolved
+3,PRP Block-1,321,SAS,M.Sc Physics & Chemistry Lab,15.6,15.4,2586,240,571,linear_units_unresolved
+3,PRP Block-1,322,SCOPE,Class Room,7.7,11.9,905,84.19,572,linear_units_unresolved
+3,PRP Block-1,323,SCOPE,Class Room,7.7,11.9,905,84.19,573,linear_units_unresolved
+3,PRP Block-1,324,,Electrical room,,,150,14,574,
+3,PRP Block-1,325,,Male toilets,,,556.98,51.75,575,
+3,PRP Block-1,326,,Female toilets,,,368.83,34.27,576,
+3,PRP Block-2,330,SCOPE,Class Room,7.57,11.8,962,89.44,577,linear_units_unresolved
+3,PRP Block-2,332,SCOPE,Class Room,7.57,11.8,962,89.44,578,linear_units_unresolved
+3,PRP Block-2,333,SCOPE,Class Room,7.57,11.8,962,89.44,579,linear_units_unresolved
+3,PRP Block-2,334,SCOPE,Class Room,7.57,11.8,962,89.44,580,linear_units_unresolved
+3,PRP Block-2,339,SCOPE,Class Room,7.57,11.8,962,89.44,581,linear_units_unresolved
+3,PRP Block-2,371,SCOPE,Class Room,7.5,11.8,953,88.62,582,linear_units_unresolved
+3,PRP Block-2,372,SCOPE,Class Room,7.5,11.8,953,88.62,583,linear_units_unresolved
+3,PRP Block-2,373,,Female toilets,4.45,5.95,285,26.48,584,linear_units_unresolved
+3,PRP Block-2,374,,Female Staff Toilet,2.95,1.585,50,4.68,585,linear_units_unresolved
+3,PRP Block-2,375,,Male Staff Toilet,2.95,1.585,50,4.68,586,linear_units_unresolved
+3,PRP Block-2,376,,Electrical room,2.5,2.5,67,6.25,587,linear_units_unresolved
+3,PRP Block-2,377,,Male toilets,4.45,5.95,285,26.48,588,linear_units_unresolved
+3,PRP Block-2,378,SCOPE,Class Room,7.5,11.8,953,88.62,589,linear_units_unresolved
+3,PRP Block-2,379,SCOPE,Class Room,7.5,11.8,953,88.62,590,linear_units_unresolved
+4,PRP Block-1,401,,Ladies Toilet,,,368.83,34.27,593,
+4,PRP Block-1,402,,Gents Toilet,,,556.98,51.75,594,
+4,PRP Block-1,403,,Electrical room,,,150,14,595,
+4,PRP Block-1,404,SENSE,Medical Image Processing Lab,7.7,11.9,905,84.19,596,linear_units_unresolved
+4,PRP Block-1,405,SENSE,Bio Signal Processing Lab,7.7,12.06,1000,92.86,597,linear_units_unresolved
+4,PRP Block-1,406,SENSE,Bio Medical Instrumentation Lab,15.6,15.4,2586,240,598,linear_units_unresolved
+4,PRP Block-1,407,SENSE,Anatomy & Physiology Lab & Bio Chemistry Lab,7.7,12.06,1000,92.86,599,linear_units_unresolved
+4,PRP Block-1,408,SENSE,Funded Project Lab,7.7,11.9,905,84.19,600,linear_units_unresolved
+4,PRP Block-1,409,,Female Staff Toilet,,,72,6.69,601,
+4,PRP Block-1,410,,Male Staff Toilet,,,31,2.88,602,
+4,PRP Block-1,411,SCOPE,Class Room,7.7,11.9,905,84.19,603,linear_units_unresolved
+4,PRP Block-1,412,SBST,SBST School Research Lab,17.6,21,3978,369.6,604,linear_units_unresolved
+4,PRP Block-1,412-A,SBST,Aquaculture Bio technology lab,4.7,4.7,238,22.09,605,linear_units_unresolved
+4,PRP Block-1,412-B,SBST,Dark room,4.3,2.3,106,9.89,606,linear_units_unresolved
+4,PRP Block-1,412-C,SBST,Cancer Biology Lab,4.7,4.7,238,22.09,607,linear_units_unresolved
+4,PRP Block-1,412-D,SBST,Renal Biology Lab,4.7,4.7,238,22.09,608,linear_units_unresolved
+4,PRP Block-1,412-E,SBST,Cell Culture Lab-1,4.7,4.7,238,22.09,609,linear_units_unresolved
+4,PRP Block-1,412-F,SBST,Cell Culture Lab-2,5.7,3.9,239,22.23,610,linear_units_unresolved
+4,PRP Block-1,412-G,SBST,Bio Materials Lab,4.58,4.2,207,19.24,611,linear_units_unresolved
+4,PRP Block-1,412-H,SBST,Autoclave Washing,3.3,1.4,50,4.62,612,linear_units_unresolved
+4,PRP Block-1,412-I,SBST,Micro Biology lab,4.5,4.51,218,20.3,613,linear_units_unresolved
+4,PRP Block-1,412-J,SBST,Apoptosis Lab,4.57,4.57,225,20.88,614,linear_units_unresolved
+4,PRP Block-1,412-K,SBST,Structural biology lab,4.57,4.57,225,20.88,615,linear_units_unresolved
+4,PRP Block-1,412-L,SBST,Drosphilla Culture,4.59,5.97,295,27.4,616,linear_units_unresolved
+4,PRP Block-1,413,,Faculty Cabin,15.6,15.4,2586,240,617,linear_units_unresolved
+4,PRP Block-1,413-A,,,,,65,6.05,618,short_source_row
+4,PRP Block-1,413-B,,,,,65,6.05,619,short_source_row
+4,PRP Block-1,413-C,,,,,65,6.05,620,short_source_row
+4,PRP Block-1,413-D,,,,,65,6.05,621,short_source_row
+4,PRP Block-1,413-E,,,,,65,6.05,622,short_source_row
+4,PRP Block-1,413-F,,,,,65,6.05,623,short_source_row
+4,PRP Block-1,413-G,,,,,65,6.05,624,short_source_row
+4,PRP Block-1,413-H,,,,,65,6.05,625,short_source_row
+4,PRP Block-1,413-I,,,,,65,6.05,626,short_source_row
+4,PRP Block-1,413-J,,,,,65,6.05,627,short_source_row
+4,PRP Block-1,413-K,,,,,65,6.05,628,short_source_row
+4,PRP Block-1,413-L,,,,,65,6.05,629,short_source_row
+4,PRP Block-1,413-M,,,,,65,6.05,630,short_source_row
+4,PRP Block-1,413-N,,,,,65,6.05,631,short_source_row
+4,PRP Block-1,413-O,,,,,65,6.05,632,short_source_row
+4,PRP Block-1,413-P,,,,,65,6.05,633,short_source_row
+4,PRP Block-1,414,SCOPE,Class Room,7.7,11.9,905,84.19,634,linear_units_unresolved
+4,PRP Block-1,415,CNBT,Nano Sensor Lab,7.7,12.06,1000,92.86,635,linear_units_unresolved
+4,PRP Block-1,416,CNBT,Nano Biotech Lab,15.6,15.4,2586,240,636,linear_units_unresolved
+4,PRP Block-1,417,CNBT,Cloning & Analytical Lab,7.7,12.06,1000,92.86,637,linear_units_unresolved
+4,PRP Block-1,418,CNBT,CNBT Faculty & Cabin discussion,7.7,11.9,905,84.19,638,linear_units_unresolved
+4,PRP Block-1,419,,Electrical room,,,150,14,639,
+4,PRP Block-1,420,,Gents Toilet,,,556.98,51.75,640,
+4,PRP Block-1,421,,Ladies Toilet,,,368.83,34.27,641,
+4,PRP Block-2,464,SCOPE,Class Room,7.5,11.8,953,88.62,642,linear_units_unresolved
+4,PRP Block-2,465,SCOPE,Class Room,7.5,11.8,953,88.62,643,linear_units_unresolved
+4,PRP Block-2,466,,Female toilets,4.45,5.95,285,26.48,644,linear_units_unresolved
+4,PRP Block-2,467,,Female Staff Toilet,2.95,1.585,50,4.68,645,linear_units_unresolved
+4,PRP Block-2,468,,Male Staff Toilet,2.95,1.585,50,4.68,646,linear_units_unresolved
+4,PRP Block-2,469,,Electrical room,2.5,2.5,67,6.25,647,linear_units_unresolved
+4,PRP Block-2,470,,Male toilets,4.45,5.95,285,26.48,648,linear_units_unresolved
+4,PRP Block-2,471,SCOPE,Class Room,7.5,11.8,953,88.62,649,linear_units_unresolved
+4,PRP Block-2,472,SCOPE,Class Room,7.5,11.8,953,88.62,650,linear_units_unresolved
+5,PRP Block-1,501,,Ladies Toilet,,,368.83,34.27,653,
+5,PRP Block-1,502,,Gents Toilet,,,556.98,51.75,654,
+5,PRP Block-1,503,,Electrical room,,,150,14,655,
+5,PRP Block-1,504,VAIAL,Class Room,7.7,11.9,905,84.19,656,linear_units_unresolved
+5,PRP Block-1,505,,Faculty Cabin,7.7,11.9,905,84.19,657,linear_units_unresolved
+5,PRP Block-1,505-A,,,,,65,6.05,658,short_source_row
+5,PRP Block-1,505-B,,,,,65,6.05,659,short_source_row
+5,PRP Block-1,505-C,,,,,65,6.05,660,short_source_row
+5,PRP Block-1,505-D,,,,,65,6.05,661,short_source_row
+5,PRP Block-1,505-E,,,,,65,6.05,662,short_source_row
+5,PRP Block-1,505-F,,,,,65,6.05,663,short_source_row
+5,PRP Block-1,506,,Utility Room,7.7,11.9,905,84.19,664,linear_units_unresolved
+5,PRP Block-1,507,,Conference Room,7.7,11.9,905,84.19,665,linear_units_unresolved
+5,PRP Block-1,508,,VAIAL Dean Room & Scool Office,7.7,11.9,905,84.19,666,linear_units_unresolved
+5,PRP Block-1,509,VAIAL,Class Room,7.7,11.9,905,84.19,667,linear_units_unresolved
+5,PRP Block-1,510,,Female Staff Toilet,,,72,6.69,668,
+5,PRP Block-1,511,,Male Staff Toilet,,,31,2.88,669,
+5,PRP Block-1,512,,Faculty Cabin,7.7,11.9,905,84.19,670,linear_units_unresolved
+5,PRP Block-1,512-A,,,,,65,6.05,671,short_source_row
+5,PRP Block-1,512-B,,,,,65,6.05,672,short_source_row
+5,PRP Block-1,512-C,,,,,65,6.05,673,short_source_row
+5,PRP Block-1,512-D,,,,,65,6.05,674,short_source_row
+5,PRP Block-1,512-E,,,,,65,6.05,675,short_source_row
+5,PRP Block-1,512-F,,,,,65,6.05,676,short_source_row
+5,PRP Block-1,513,VAIAL,Agri Engineering Lab,12,14,1808,168,677,linear_units_unresolved
+5,PRP Block-1,514,VAIAL,Food Technology Lab,12,14,1808,168,678,linear_units_unresolved
+5,PRP Block-1,515,VAIAL,Agronomy & Agro forestry lab,12,14,1808,168,679,linear_units_unresolved
+5,PRP Block-1,516,VAIAL,Soil Sciences Lab,12,14,1808,168,680,linear_units_unresolved
+5,PRP Block-1,517,,Faculty Cabin,7.7,11.9,905,84.19,681,linear_units_unresolved
+5,PRP Block-1,517-A,,,,,100,9.3,682,short_source_row
+5,PRP Block-1,517-B,,,,,100,9.3,683,short_source_row
+5,PRP Block-1,517-C,,,,,100,9.3,684,short_source_row
+5,PRP Block-1,517-D,,,,,100,9.3,685,short_source_row
+5,PRP Block-1,517-E,,,,,100,9.3,686,short_source_row
+5,PRP Block-1,518,VAIAL,Central Instrumentation Lab,7.7,11.9,905,84.19,687,linear_units_unresolved
+5,PRP Block-1,519,VAIAL,Class Room,7.7,11.9,905,84.19,688,linear_units_unresolved
+5,PRP Block-1,520,VAIAL,Agri Meuseum,7.7,11.9,905,84.19,689,linear_units_unresolved
+5,PRP Block-1,521,VAIAL,Horticulture Lab,15.6,15.4,2586,240,690,linear_units_unresolved
+5,PRP Block-1,522,VAIAL,Class Room,7.7,11.9,905,84.19,691,linear_units_unresolved
+5,PRP Block-1,523,VAIAL,Class Room,7.7,11.9,905,84.19,692,linear_units_unresolved
+5,PRP Block-1,524,,Electrical room,,,150,14,693,
+5,PRP Block-1,525,,Gents Toilet,,,556.98,51.75,694,
+5,PRP Block-1,526,,Ladies Toilet,,,368.83,34.27,695,
+5,PRP Block-2,568,SCOPE,Class Room,7.5,11.8,953,88.62,696,linear_units_unresolved
+5,PRP Block-2,569,SCOPE,Class Room,7.5,11.8,953,88.62,697,linear_units_unresolved
+5,PRP Block-2,570,,Ladies Toilet,4.45,5.95,285,26.48,698,linear_units_unresolved
+5,PRP Block-2,571,,Female Staff Toilet,2.95,1.585,50,4.68,699,linear_units_unresolved
+5,PRP Block-2,572,,Male Staff Toilet,2.95,1.585,50,4.68,700,linear_units_unresolved
+5,PRP Block-2,573,,Electrical room,2.5,2.5,67,6.25,701,linear_units_unresolved
+5,PRP Block-2,574,,Gents Toilet,4.45,5.95,285,26.48,702,linear_units_unresolved
+5,PRP Block-2,575,SCOPE,Class Room,7.5,11.8,953,88.62,703,linear_units_unresolved
+5,PRP Block-2,576,SCOPE,Class Room,7.5,11.8,953,88.62,704,linear_units_unresolved
+6,PRP Block-1,601,,Ladies Toilet,,,368.83,34.27,707,
+6,PRP Block-1,602,,Gents Toilet,,,556.98,51.75,708,
+6,PRP Block-1,603,,Electrical room,,,150,14,709,
+6,PRP Block-1,604,VAIAL,Research Lab-3,7.7,11.9,905,84.19,710,linear_units_unresolved
+6,PRP Block-1,604-A,VAIAL,Research Lab-3,7.7,11.9,905,84.19,711,linear_units_unresolved
+6,PRP Block-1,605,VAIAL,Research Lab-2,7.7,19.6,1625,150.92,712,linear_units_unresolved
+6,PRP Block-1,606,VAIAL,Class Room,7.7,11.9,905,84.19,713,linear_units_unresolved
+6,PRP Block-1,607,VAIAL,Faculty Cabin,7.7,19.6,1625,150.92,714,linear_units_unresolved
+6,PRP Block-1,607-A,VAIAL,,,,100,9.3,715,short_source_row
+6,PRP Block-1,607-B,VAIAL,,,,100,9.3,716,short_source_row
+6,PRP Block-1,607-C,VAIAL,,,,100,9.3,717,short_source_row
+6,PRP Block-1,607-D,VAIAL,,,,100,9.3,718,short_source_row
+6,PRP Block-1,607-E,VAIAL,,,,100,9.3,719,short_source_row
+6,PRP Block-1,607-F,VAIAL,,,,100,9.3,720,short_source_row
+6,PRP Block-1,607-G,VAIAL,,,,100,9.3,721,short_source_row
+6,PRP Block-1,607-H,VAIAL,,,,100,9.3,722,short_source_row
+6,PRP Block-1,607-I,VAIAL,,,,100,9.3,723,short_source_row
+6,PRP Block-1,607-J,VAIAL,,,,100,9.3,724,short_source_row
+6,PRP Block-1,607-K,VAIAL,,,,100,9.3,725,short_source_row
+6,PRP Block-1,607-L,VAIAL,,,,100,9.3,726,short_source_row
+6,PRP Block-1,607-M,VAIAL,,,,100,9.3,727,short_source_row
+6,PRP Block-1,607-N,VAIAL,,,,100,9.3,728,short_source_row
+6,PRP Block-1,608,,Female Staff Toilet,,,72,6.69,729,
+6,PRP Block-1,609,,Male Staff Toilet,,,31,2.88,730,
+6,PRP Block-1,610,VAIAL,Plant Breeding & Seed technology Lab,7.7,19.6,1625,150.92,731,linear_units_unresolved
+6,PRP Block-1,611,VAIAL,Micro Biology Lab & Environmental Science lab,12,14,1808,168,732,linear_units_unresolved
+6,PRP Block-1,612,VAIAL,Plant Pathology Lab,12,14,1808,168,733,linear_units_unresolved
+6,PRP Block-1,613,VAIAL,Entamology Lab & Nematology lab,12,14,1808,168,734,linear_units_unresolved
+6,PRP Block-1,614,VAIAL,"Bio Tech, Bio chemistry & Physiology Lab",12,14,1808,168,735,linear_units_unresolved
+6,PRP Block-1,615,VAIAL,Lab Store Plant breeding,6.3,5.9,400,37.17,736,linear_units_unresolved
+6,PRP Block-1,616,VAIAL,Lab store soil Science,6.3,5.9,400,37.17,737,linear_units_unresolved
+6,PRP Block-1,617,VAIAL,Lab store Entamology,5,11.9,640,59.5,738,linear_units_unresolved
+6,PRP Block-1,618,VAIAL,Animal science & Fisheries Lab,15.2,7.7,1260,117.04,739,linear_units_unresolved
+6,PRP Block-1,619,VAIAL,Class Room,7.7,11.9,905,84.19,740,linear_units_unresolved
+6,PRP Block-1,620,VAIAL,Agricultural extension Lab,7.7,19.6,1625,150.92,741,linear_units_unresolved
+6,PRP Block-1,621,VAIAL,Agri Informatics Lab,8.9,19.6,1878,174.44,742,linear_units_unresolved
+6,PRP Block-1,622,VAIAL,Class Room,7.7,11.9,905,84.19,743,linear_units_unresolved
+6,PRP Block-1,623,VAIAL,Research Lab-1,7.7,19.6,1625,150.92,744,linear_units_unresolved
+6,PRP Block-1,624,,Electrical room,,,150,14,745,
+6,PRP Block-1,625,,Gents Toilet,,,556.98,51.75,746,
+6,PRP Block-1,626,,Ladies Toilet,,,368.83,34.27,747,
+6,PRP Block-2,670,SCOPE,Class Room,7.5,11.8,953,88.62,748,linear_units_unresolved
+6,PRP Block-2,671,SCOPE,Class Room,7.5,11.8,953,88.62,749,linear_units_unresolved
+6,,672,,Ladies Toilet,4.45,5.95,285,26.48,750,blank_block|linear_units_unresolved
+6,,673,,Female Staff Toilet,2.95,1.585,50,4.68,751,blank_block|linear_units_unresolved
+6,,674,,Male Staff Toilet,2.95,1.585,50,4.68,752,blank_block|linear_units_unresolved
+6,,675,,Electrical room,2.5,2.5,67,6.25,753,blank_block|linear_units_unresolved
+6,,676,,Gents Toilet,4.45,5.95,285,26.48,754,blank_block|linear_units_unresolved
+6,PRP Block-2,677,SCOPE,Class Room,7.5,11.8,953,88.62,755,linear_units_unresolved
+6,PRP Block-2,678,SCOPE,Class Room,7.5,11.8,953,88.62,756,linear_units_unresolved
+7,PRP Block-1,701,,Ladies Toilet,,,368.83,34.27,759,
+7,PRP Block-1,702,,Gents Toilet,,,556.98,51.75,760,
+7,PRP Block-1,703,,Electrical room,,,150,14,761,
+7,PRP Block-1,704 to 705,PAT-CDC,Online Education / Online Examination Hall,7.7,19.6,1625,150.92,762,linear_units_unresolved
+7,PRP Block-1,706 to 707,PAT-CDC,Online Education / Online Examination Hall,7.7,19.6,1625,150.92,763,linear_units_unresolved
+7,PRP Block-1,708,,Female Staff Toilet,,,72,6.69,764,
+7,PRP Block-1,709,,Male Staff Toilet,,,31,2.88,765,
+7,PRP Block-1,710 to 713,PAT-CDC,Online Education / Online Examination Hall,,,2728,253.75,766,
+7,PRP Block-1,714,PAT-CDC,CTS Staff Room,,,460,43,767,
+7,PRP Block-1,714-A,PAT-CDC,Observation Room / Examination Control Room,,,460,43,768,
+7,PRP Block-1,715,PAT-CDC,Online Education / Online Examination Hall,7.7,11.9,905,84.19,769,linear_units_unresolved
+7,PRP Block-1,716,PAT-CDC,Online Education / Online Examination Hall,7.7,11.9,905,84.19,770,linear_units_unresolved
+7,PRP Block-1,717,PAT-CDC,Online Education / Online Examination Hall,7.7,11.9,905,84.19,771,linear_units_unresolved
+7,PRP Block-1,718,PAT-CDC,Online Education / Online Examination Hall,7.7,11.9,905,84.19,772,linear_units_unresolved
+7,PRP Block-1,719,PAT-CDC,Online Education / Online Examination Hall,7.7,11.9,905,84.19,773,linear_units_unresolved
+7,PRP Block-1,720,PAT-CDC,Online Education / Online Examination Hall,7.7,11.9,905,84.19,774,linear_units_unresolved
+7,PRP Block-1,721,PAT-CDC,Online Education / Online Examination Hall,7.7,11.9,905,84.19,775,linear_units_unresolved
+7,PRP Block-1,722,PAT-CDC,Online Education / Online Examination Hall,7.7,11.9,905,84.19,776,linear_units_unresolved
+7,PRP Block-1,723 to 724,PAT-CDC,Online Education / Online Examination Hall,7.7,19.6,1625,150.92,777,linear_units_unresolved
+7,PRP Block-1,725,PAT-CDC,Online Education / Online Examination Hall,7.7,11.9,905,84.19,778,linear_units_unresolved
+7,PRP Block-1,726,PAT-CDC,Online Education / Online Examination Hall,7.7,11.9,905,84.19,779,linear_units_unresolved
+7,PRP Block-1,727,,Electrical room,,,150,14,780,
+7,PRP Block-1,728,,Gents Toilet,,,556.98,51.75,781,
+7,PRP Block-1,729,,Ladies Toilet,,,368.83,34.27,782,
+7,PRP Block-2,766,SCOPE,Class Room,7.5,11.8,953,88.62,783,linear_units_unresolved
+7,PRP Block-2,767,,Ladies Toilet,4.45,5.95,285,26.48,784,linear_units_unresolved
+7,PRP Block-2,768,,Female Staff Toilet,2.95,1.585,50,4.68,785,linear_units_unresolved
+7,PRP Block-2,769,,Male Staff Toilet,2.95,1.585,50,4.68,786,linear_units_unresolved
+7,PRP Block-2,770,,Electrical room,2.5,2.5,67,6.25,787,linear_units_unresolved
+7,PRP Block-2,771,,Male Staff Toilet,4.45,5.95,285,26.48,788,linear_units_unresolved
+7,PRP Block-2,772,SCOPE,Class Room,7.5,11.8,953,88.62,789,linear_units_unresolved
+7,PRP Block-2,773,SCOPE,Class Room,7.5,11.8,953,88.62,790,linear_units_unresolved
