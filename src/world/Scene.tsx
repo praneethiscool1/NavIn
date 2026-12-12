@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { camera as cam, useNav } from "@/state/store";
 import Campus from "./Campus";
 import Player from "./Player";
+import RouteLine from "./RouteLine";
 
 export default function Scene() {
   const world = useNav((s) => s.world);
@@ -33,6 +34,7 @@ export default function Scene() {
       <ambientLight intensity={1.1} />
       <directionalLight position={[60, 100, 40]} intensity={1.6} />
       <Campus world={world} />
+      <RouteLine />
       <Player />
     </Canvas>
   );

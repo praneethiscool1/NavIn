@@ -1,7 +1,7 @@
 "use client";
 import { useMemo } from "react";
 import * as THREE from "three";
-import { Edges, Html, Line } from "@react-three/drei";
+import { Edges, Line } from "@react-three/drei";
 import type { Building, Entrance, PathWay, World } from "@/engine/types";
 
 // Shape lives in the XY plane and extrudes along +Z. Rotating the mesh by -90deg about X lays it flat:
@@ -32,6 +32,24 @@ function Path({ p }: { p: PathWay }) {
   return <Line points={pts} color={color} lineWidth={p.kind === "road" ? 3 : 2} dashed={p.tunnel} dashSize={1} gapSize={0.8} />;
 }
 
+// Text label drawn into a small canvas and shown as a camera-facing sprite. (drei's <Html> overlay caused a
+// React 19 dev-mode error, and a canvas sprite also keeps working offline with no font download.)
+function Label({ text, y }: { text: string; y: number }) {
+  const tex = useMemo(() => {
+    const c = document.createElement("canvas"); c.width = 128; c.height = 64;
+    const g = c.getContext("2d")!;
+    g.fillStyle = "#0b1b2b"; g.beginPath(); g.roundRect(4, 8, 120, 48, 12); g.fill();
+    g.fillStyle = "#fff"; g.font = "bold 34px system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText(text, 64, 33);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  }, [text]);
+  return (
+    <sprite position={[0, y, 0]} scale={[6, 3, 1]}>
+      <spriteMaterial map={tex} depthWrite={false} />
+    </sprite>
+  );
+}
+
 function Pin({ e }: { e: Entrance }) {
   const main = e.kind === "main";
   return (
@@ -40,11 +58,7 @@ function Pin({ e }: { e: Entrance }) {
         <cylinderGeometry args={[0.45, 0.45, 2.4, 16]} />
         <meshStandardMaterial color={main ? "#00c2ff" : "#ffb300"} emissive={main ? "#00c2ff" : "#ffb300"} emissiveIntensity={1.4} />
       </mesh>
-      {e.ref && (
-        <Html position={[0, 3.2, 0]} center distanceFactor={40} zIndexRange={[5, 0]}>
-          <div className="pin-label">{e.ref}</div>
-        </Html>
-      )}
+      {e.ref && <Label text={e.ref} y={4.2} />}
     </group>
   );
 }

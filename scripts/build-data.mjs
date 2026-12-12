@@ -47,6 +47,7 @@ const ROLE = {
   "way/741165347": "mgb",
   "way/1558831284": "construction",
 };
+let graph;
 const buildings = [], paths = [], entrances = [];
 for (const f of osm.features) {
   const p = f.properties, g = f.geometry, id = f.id;
@@ -160,6 +161,56 @@ const rooms = raw.map((r) => {
 });
 writeFileSync(out("rooms.json"), JSON.stringify(rooms));
 
+// ---- 3b. Walking graph -> graph.json ------------------------------------------
+// Outdoor part: real OSM roads/footways. OSM has no connectors from entrances to paths (9-36 m gaps), so each
+// entrance is joined to its nearest path point by an INFERRED edge (flagged, to be verified on site).
+// Indoor part: the student's E2 step-count survey, anchored at the OSM E2 node. Orientation is PROVISIONAL:
+// the footprint only fixes the corridor axis (E-W entry), not whether G31 lies north or south of the junction.
+const PILOT = { anchor: "E2", inwardBearingDeg: 82, xAxisPointsSouth: true, status: "provisional" };
+{
+  const segDist = (p, a, b) => { const dx = b[0] - a[0], dz = b[1] - a[1]; let t = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / (dx * dx + dz * dz || 1); t = Math.max(0, Math.min(1, t)); const q = [a[0] + t * dx, a[1] + t * dz]; return { d: Math.hypot(p[0] - q[0], p[1] - q[1]), q, t }; };
+  const polylines = paths.filter((p) => !p.tunnel).map((p) => ({ id: p.id, kind: p.kind, pts: p.points.map((q) => [...q]) }));
+  const nodes = new Map(), edges = [];
+  const nodeAt = (x, z, kind = "path", extra = {}) => { const k = Math.round(x * 2) + "," + Math.round(z * 2); if (!nodes.has(k)) nodes.set(k, { id: "o:" + nodes.size, x: round(x), z: round(z), level: 0, indoor: false, kind, ...extra }); return nodes.get(k); };
+  const connectors = [];
+  for (const e of entrances.filter((e) => e.ref)) { // split the nearest segment at the closest point, then add a connector
+    let best = null;
+    polylines.forEach((pl, pi) => { for (let i = 0; i < pl.pts.length - 1; i++) { const r = segDist([e.x, e.z], pl.pts[i], pl.pts[i + 1]); if (!best || r.d < best.d) best = { ...r, pi, i }; } });
+    polylines[best.pi].pts.splice(best.i + 1, 0, best.q.map((v) => round(v)));
+    connectors.push({ ref: e.ref, e, q: best.q, d: best.d });
+  }
+  for (const pl of polylines) for (let i = 0; i < pl.pts.length - 1; i++) {
+    const a = nodeAt(...pl.pts[i]), b = nodeAt(...pl.pts[i + 1]);
+    if (a.id !== b.id) edges.push({ a: a.id, b: b.id, len: round(Math.hypot(a.x - b.x, a.z - b.z)), kind: pl.kind, accessible: true });
+  }
+  for (const c of connectors) {
+    const en = nodeAt(c.e.x, c.e.z, "entrance", { ref: c.ref, osm: c.e.id }); en.id = "ent:" + c.ref;
+    const pn = nodeAt(c.q[0], c.q[1]);
+    edges.push({ a: en.id, b: pn.id, len: round(c.d), kind: "connector", inferred: true, accessible: true });
+  }
+  // indoor pilot (wing E, ground floor), from the student survey
+  const survey = JSON.parse(readFileSync(src("e2-student-survey.json"), "utf8"));
+  const th = (PILOT.inwardBearingDeg * Math.PI) / 180, fx = Math.sin(th), fz = -Math.cos(th);
+  const sg = PILOT.xAxisPointsSouth ? 1 : -1, rx = -fz * sg, rz = fx * sg;
+  const e2 = entrances.find((e) => e.ref === PILOT.anchor);
+  const idOf = { "e2-out": "ent:E2" };
+  for (const n of survey.nodes) {
+    if (n.id === "e2-out") continue; // the OSM E2 entrance node plays this role
+    const id = n.id === "e2" ? "pilot:e2-in" : n.kind === "destination" ? "room:" + n.id.toUpperCase() : "pilot:" + n.id;
+    idOf[n.id] = id;
+    // pilot nodes bypass nodeAt (which merges nodes within 0.5 m) so "inside E2" stays distinct from the OSM E2 node
+    nodes.set(id, { id, x: round(e2.x + n.x * rx + n.y * fx), z: round(e2.z + n.x * rz + n.y * fz), level: 0, indoor: true, kind: n.kind === "destination" ? "room" : "junction", pilot: true });
+  }
+  const nodeById = (id) => [...nodes.values()].find((n) => n.id === id);
+  // the survey puts e2-out 3 m before e2; the OSM E2 node sits on the wall, so the stairs edge is the survey's 3.1 m
+  for (const ed of survey.edges) {
+    const a = nodeById(idOf[ed.from]), b = nodeById(idOf[ed.to]);
+    edges.push({ a: a.id, b: b.id, len: ed.lengthM ?? round(Math.hypot(a.x - b.x, a.z - b.z)), kind: ed.kind === "stairs" ? "stairs" : "corridor", accessible: ed.kind !== "stairs", status: "unverified" });
+  }
+  graph = { schemaVersion: 1, nodes: [...nodes.values()], edges, pilot: { ...PILOT, note: "indoor layout from an unverified step-count survey; orientation provisional" } };
+  writeFileSync(out("graph.json"), JSON.stringify(graph));
+}
+
 // ---- 4. Checks: bad data fails the build, not the user -----------------------
 const fail = (m) => { console.error("DATA CHECK FAILED: " + m); process.exit(1); };
 const outline = buildings.find((b) => b.role === "prp-outline"), body = buildings.find((b) => b.role === "prp-body");
@@ -174,6 +225,14 @@ for (const e of entrances.filter((e) => e.pod)) { // each entrance must sit on i
   const w = wings.find((x) => x.podId === e.pod);
   const d = Math.min(...w.ring.map(([x, z]) => Math.hypot(x - e.x, z - e.z)));
   if (d > 40) fail("entrance " + e.ref + " is " + d.toFixed(0) + " m from wing " + e.pod);
+}
+{ // graph checks: every named entrance reachable from C1; connectors stay modest
+  const adj = new Map(); for (const e of graph.edges) { (adj.get(e.a) ?? adj.set(e.a, []).get(e.a)).push(e.b); (adj.get(e.b) ?? adj.set(e.b, []).get(e.b)).push(e.a); }
+  const seen = new Set(["ent:C1"]), q = ["ent:C1"]; while (q.length) for (const n of adj.get(q.pop()) ?? []) if (!seen.has(n)) { seen.add(n); q.push(n); }
+  for (const ref of ["C1", "C2", "C3", "A1", "E1", "E2"]) if (!seen.has("ent:" + ref)) fail("entrance " + ref + " is not connected to C1 in graph.json");
+  if (!seen.has("room:G31")) fail("room G31 is not reachable");
+  const longConn = graph.edges.filter((e) => e.kind === "connector" && e.len > 45); if (longConn.length) fail("connector longer than 45 m");
+  console.log(`graph.json: ${graph.nodes.length} nodes, ${graph.edges.length} edges (${graph.edges.filter((e) => e.inferred).length} inferred connectors, ${graph.edges.filter((e) => e.status === "unverified").length} unverified indoor)`);
 }
 const unmapped = rooms.filter((r) => r.level >= 0 && !r.wing).length;
 console.log(`world.json: ${buildings.length} buildings, ${paths.length} paths, ${entrances.length} entrances, ${wings.length} wing pods`);
