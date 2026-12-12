@@ -36,3 +36,10 @@ Each entry: what we chose, what it costs, and how to defend it.
 
 ### What the captures will replace
 Corridor shapes and door positions (replace estimated loops), lift/stair positions, restroom positions, finish colours, clock location.
+
+## D-FP: first-person, true scale (default camera)
+- Everything is in real metres. First person puts the eye at 1.65 m with a 72 deg view; walking pace is 1.9 m/s (Shift jogs at 5). Third person (GTA style) stays as a toggle for demos.
+- Collision: outside, you cannot walk through the building; inside, you stay within the OSM footprint and cannot walk through room blocks (axis-by-axis, so you slide along walls).
+- Doors: walking into a named entrance (within 5.5 m) from outside enters the ground floor; walking into it from inside the ground floor steps you out.
+- Still estimated: floor height 4.0 m (slab to slab), ceiling 3.3 m, corridor widths, room block sizes (from published floor area), all interior colours and textures. Replaced by photo-derived values.
+- Gemini's earlier build (Gemini build/navin-prp-3d) was reviewed: its 3-courtyard floor layout does not match the verified six-wing footprint, so it is not used. Its opening counts (8 lifts, 2 common + 3 emergency stairwells, 2 cafeterias) are kept only as a cross-check for the captures.

@@ -93,14 +93,15 @@ function GpsBar() {
 }
 
 export default function Hud() {
-  const { mode, level, world, view } = useNav();
+  const { mode, level, world, view, camMode, setCamMode } = useNav();
   const lvl = world?.levels.find((l) => l.index === level);
   return (
     <>
       <header className="brand">
         <strong>NavIn</strong> <span className="muted">Pearl Research Park</span>
         <div className="chip">{mode === "demo" ? "Demo / Free-roam" : "GPS"}</div>
-        <div className="muted small">WASD move · Shift run · drag to look · Q/E turn · wheel zoom</div>
+        <div className="muted small">{camMode === "first" ? "WASD walk · Shift jog · drag to look · Q/E turn · walk into an entrance to go in" : "WASD move · Shift run · drag to look · Q/E turn · wheel zoom"}</div>
+        <button className="viewbtn" onClick={() => setCamMode(camMode === "first" ? "third" : "first")}>{camMode === "first" ? "🎮 Third person" : "👁 First person"}</button>
       </header>
       <Minimap />
       <FloorSelector />

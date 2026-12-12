@@ -17,7 +17,8 @@ export default function Scene() {
     const mm = (e: PointerEvent) => {
       if (!down) return;
       cam.yaw -= (e.clientX - lx) * 0.006;
-      cam.pitch = Math.min(1.35, Math.max(0.12, cam.pitch + (e.clientY - ly) * 0.005));
+      if (useNav.getState().camMode === "first") cam.fpPitch = Math.min(1.3, Math.max(-1.3, cam.fpPitch - (e.clientY - ly) * 0.004));
+      else cam.pitch = Math.min(1.35, Math.max(0.12, cam.pitch + (e.clientY - ly) * 0.005));
       lx = e.clientX; ly = e.clientY;
     };
     const mu = () => { down = false; };
