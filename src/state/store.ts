@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import type { Room, World } from "@/engine/types";
 import { Graph, type GraphData, type Route } from "@/engine/graph";
+import { pointInPolygon } from "@/engine/geometry";
 
 // Things that change every frame (player position, camera angle) live in plain mutable objects, NOT React state,
 // so 60 fps movement never triggers React re-renders.
@@ -44,7 +45,25 @@ export const useNav = create<NavState>((set, get) => ({
   setMode: (mode) => set({ mode, gps: { status: mode === "gps" ? "asking" : "idle", accuracy: null, distM: null } }),
   setRoute: (route, routeNote = null, routeSteps = []) => set({ route, routeNote, routeSteps }),
   setGps: (g) => set((st) => ({ gps: { ...st.gps, ...g } })),
-  setLevel: (level) => set({ level, view: "inside" }),
+  setLevel: (level) => {
+    // Picking a floor must always put you ON that floor. If you are outside the building (or far from any corridor on the
+    // new floor, e.g. after switching from a wing that does not exist up there), move you to the nearest corridor point.
+    const st = get(), body = st.world?.buildings.find((b) => b.role === "prp-body");
+    let tp = st.teleport;
+    if (st.graph && body) {
+      const inBody = pointInPolygon(player.x, player.z, body.ring);
+      let best: { x: number; z: number; d: number } | null = null;
+      const doors = st.world!.entrances; // stay >8 m from entrance doors, or the walk-in portal flips you back outside
+      for (const n of st.graph.nodes.values()) {
+        if (!n.indoor || n.level !== level || n.kind === "stairs" || n.kind === "lift") continue;
+        if (level === 0 && doors.some((e) => Math.hypot(e.x - n.x, e.z - n.z) < 8)) continue;
+        const d = Math.hypot(n.x - player.x, n.z - player.z);
+        if (!best || d < best.d) best = { x: n.x, z: n.z, d };
+      }
+      if (best && (!inBody || st.view === "outside" || best.d > 10)) tp = { x: best.x, z: best.z, n: (st.teleport?.n ?? 0) + 1 };
+    }
+    set({ level, view: "inside", teleport: tp });
+  },
   setView: (view) => set({ view }),
   setStepFree: (stepFree) => set({ stepFree }),
   setCamMode: (camMode) => set({ camMode }),

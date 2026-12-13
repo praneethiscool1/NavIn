@@ -65,3 +65,7 @@ A phone page that logs GPS + compass + floor + typed measurement + note per spot
 - Room data gaps: 155, 145E, 356, G16 D, 539 exist in sources but not in the inventory CSV.
 - Added data/source/extra-rooms.json (155, 145E, 356, G16 D, 539) merged by the data script; total 536 rooms. Wing comes from KML number ranges.
 - Red-brick promenade and grey apron at C1 added (extent estimated). Sign text now auto-fits.
+
+## D-FLOORBUG: floor selector
+- Bug: picking a floor from outside left you in the courtyard, so floors 1-7 showed only trees.
+- Fix: setLevel moves you to the nearest corridor node on that floor (skipping stairs/lift cores, and on G anything within 8 m of an entrance door, or the walk-in portal flips you back outside).
