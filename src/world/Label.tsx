@@ -12,7 +12,9 @@ function tex(text: string, bg: string, fg: string) {
     const c = document.createElement("canvas"); c.width = 160; c.height = 64;
     const g = c.getContext("2d")!;
     g.fillStyle = bg; g.beginPath(); g.roundRect(4, 8, 152, 48, 12); g.fill();
-    g.fillStyle = fg; g.font = `bold ${text.length > 6 ? 26 : 34}px system-ui, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillStyle = fg; let fs = text.length > 6 ? 26 : 34; g.font = `bold ${fs}px system-ui, sans-serif`;
+    while (g.measureText(text).width > 140 && fs > 9) { fs -= 1; g.font = `bold ${fs}px system-ui, sans-serif`; }
+    g.textAlign = "center"; g.textBaseline = "middle";
     g.fillText(text, 80, 33);
     t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; cache.set(key, t);
   }

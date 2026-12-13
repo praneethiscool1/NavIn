@@ -77,6 +77,12 @@ export default function Facade({ world }: { world: World }) {
         </mesh>
       ))}
 
+      {/* red-brick paving of the central promenade and a light-grey apron in front of C1 (extent estimated) */}
+      <group position={[main.c1.x, 0, main.c1.z]} rotation={[0, main.rot, 0]}>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.04, 22]}><planeGeometry args={[34, 30]} /><meshStandardMaterial color="#a8553f" roughness={0.95} /></mesh>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.05, 5]}><planeGeometry args={[34, 9]} /><meshStandardMaterial color="#cfcfd0" roughness={0.9} /></mesh>
+      </group>
+
       {/* entrance canopy: flat white slab on two rows of round white columns */}
       <group position={[main.c1.x, 0, main.c1.z]} rotation={[0, main.rot, 0]}>
         <mesh position={[0, 7.4, 6]}><boxGeometry args={[30, 0.6, 12]} /><meshStandardMaterial color="#fbfaf6" /></mesh>
@@ -94,7 +100,7 @@ export default function Facade({ world }: { world: World }) {
           <mesh ref={hour} position={[0, 0, 0.3]}><boxGeometry args={[0.28, 1.9, 0.08]} /><meshStandardMaterial color="#fff" /></mesh>
           <mesh ref={minute} position={[0, 0, 0.36]}><boxGeometry args={[0.2, 2.8, 0.08]} /><meshStandardMaterial color="#fff" /></mesh>
         </group>
-        <group position={[0, top + 9, 11.2]}><Label text="PEARL RESEARCH PARK" y={0} scale={9} bg="#1e4fa0" /></group>
+        <group position={[0, top + 9, 11.2]}><Label text="PEARL RESEARCH PARK" y={0} scale={16} bg="#1e4fa0" /></group>
       </group>
     </group>
   );

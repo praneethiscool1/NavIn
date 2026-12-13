@@ -63,3 +63,5 @@ A phone page that logs GPS + compass + floor + typed measurement + note per spot
 - C1 canopy (30x12 m, slab at 7.5 m, 18 round columns), central octagonal drum, blue PEARL RESEARCH PARK sign, clock with real local-time hands.
 - ESTIMATED: panel placement, canopy size, drum position and size. Needs measured captures.
 - Room data gaps: 155, 145E, 356, G16 D, 539 exist in sources but not in the inventory CSV.
+- Added data/source/extra-rooms.json (155, 145E, 356, G16 D, 539) merged by the data script; total 536 rooms. Wing comes from KML number ranges.
+- Red-brick promenade and grey apron at C1 added (extent estimated). Sign text now auto-fits.
