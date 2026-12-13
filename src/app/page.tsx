@@ -5,6 +5,7 @@ import { useNav } from "@/state/store";
 import { player } from "@/state/store";
 import Hud from "@/ui/Hud";
 import { useGps } from "@/state/useGps";
+import { useCompass } from "@/state/useCompass";
 
 // Three.js needs the browser (WebGL), so the 3D scene is loaded client-side only.
 const Scene = dynamic(() => import("@/world/Scene"), { ssr: false });
@@ -14,6 +15,7 @@ export default function Home() {
   const ready = useNav((s) => !!s.world);
   const [err, setErr] = useState<string | null>(null);
   useGps();
+  useCompass();
   useEffect(() => {
     Promise.all(["world", "rooms", "graph"].map((f) => fetch(`/data/${f}.json`).then((r) => r.json())))
       .then(([w, r, g]) => { player.x = -2; player.z = -8; setData(w, r, g); })

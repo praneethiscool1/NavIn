@@ -239,6 +239,7 @@ const PILOT = { anchor: "E2", inwardBearingDeg: 82, xAxisPointsSouth: true, stat
   const along = (pr, t) => { let d = ((t % 1) + 1) % 1 * pr.tot; for (const [a, b, l] of pr.seg) { if (d <= l) { const u = l ? d / l : 0; return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]; } d -= l; } return pr.seg[0][0]; };
   const addNode = (id, x, z, level, kind, extra = {}) => { const n = { id, x: round(x), z: round(z), level, indoor: true, kind, est: true, ...extra }; nodes.set(id, n); byId.set(id, n); return n; };
   const addEdge = (a, b, kind, extra = {}) => { const A = byId.get(a), B = byId.get(b); edges.push({ a, b, len: round(Math.hypot(A.x - B.x, A.z - B.z)), kind, accessible: true, status: "estimated", ...extra }); };
+  const pilotRooms = [];
   const loops = new Map(); // `${pod}|${level}` -> [door node ids in loop order]
   const seenIds = new Set();
   for (const w of wings) {
@@ -258,8 +259,8 @@ const PILOT = { anchor: "E2", inwardBearingDeg: 82, xAxisPointsSouth: true, stat
         let id = "room:" + r.id; while (seenIds.has(id)) id += "+"; seenIds.add(id);
         r.node = pil ? "room:" + r.label.toUpperCase() : id;
         r.podId = w.podId;
-        if (pil) { const pn = byId.get(r.node); r.x = pn.x; r.z = pn.z; r.posTag = "unverified"; return; }
-        r.x = round(rx); r.z = round(rz); r.posTag = "estimated";
+        if (pil) { const pn = byId.get(r.node); r.x = pn.x; r.z = pn.z; r.posTag = "unverified"; pilotRooms.push(r); return; }
+        r.x = round(rx); r.z = round(rz); r.posTag = "estimated"; r.doorX = round(dx); r.doorZ = round(dz);
         const door = addNode(`door:${id.slice(5)}`, dx, dz, L, "junction", { pod: w.podId });
         addNode(id, rx, rz, L, r.kind === "restroom" ? "restroom" : "room", { pod: w.podId, ...(r.kind === "restroom" ? { gender: r.gender ?? null, staff: !!r.staff } : {}) });
         addEdge(id, door.id, "corridor");
@@ -275,6 +276,10 @@ const PILOT = { anchor: "E2", inwardBearingDeg: 82, xAxisPointsSouth: true, stat
       edges.push({ a: `core:${w.podId}:${L}`, b: `core:${w.podId}:${L + 1}`, len: 6, kind: "stairs", accessible: false, status: "estimated" });
       edges.push({ a: `core:${w.podId}:${L}`, b: `core:${w.podId}:${L + 1}`, len: 4, kind: "lift", accessible: true, status: "estimated" });
     }
+  }
+  for (const r of pilotRooms) { // pilot rooms: door faces the nearest corridor-loop node of wing E, ground floor
+    let best = null; for (const d of loops.get("E|0") ?? []) { const dd = Math.hypot(byId.get(d).x - r.x, byId.get(d).z - r.z); if (!best || dd < best.dd) best = { d, dd }; }
+    if (best) { r.doorX = byId.get(best.d).x; r.doorZ = byId.get(best.d).z; }
   }
   // neighbouring pods link where their loops come within 40 m (one link per pair per level)
   const pods = wings.map((w) => w.podId);
