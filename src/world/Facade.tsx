@@ -12,7 +12,7 @@ import { ringGeo } from "./geo";
 //  - a white flat-roofed entrance canopy on round white columns at the main entrance (C1)
 //  - a white drum above the entrance with the round clock and a blue "PEARL RESEARCH PARK" sign
 // Which wall faces are dark, the canopy size and the drum position are ESTIMATED from photos (no survey yet).
-export const FACADE = { wall: "#f1eee6", slate: "#46505f", glass: "#6b97cf", slab: "#fbfaf6", roof: "#33415a", bandStart: 0.9, bandH: 2.1, slabH: 0.4 };
+export const FACADE = { wall: "#f1eee6", slate: "#474e63", glass: "#6b97cf", slab: "#fbfaf6", roof: "#33415a", bandStart: 0.9, bandH: 2.1, slabH: 0.4 };
 
 export default function Facade({ world }: { world: World }) {
   const body = world.buildings.find((b) => b.role === "prp-body")!;
