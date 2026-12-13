@@ -55,3 +55,11 @@ Next 15 -> 16.5.1 and Vitest 3 -> 5.1.2 cleared all 5 `npm audit` findings (0 le
 
 ## D-CAPTURE: /capture page
 A phone page that logs GPS + compass + floor + typed measurement + note per spot (stored on the phone, exported as JSON/CSV). See docs/CAPTURE-GUIDE.md for the ranked shot list.
+
+## D-PHOTOS: exterior from real photos
+- Source: night entrance photo, daylight approach, concept render, annotated overhead (user-supplied).
+- Facade: warm-white walls, dark slate panels on every third mid-length wall face, blue glass bands, white slab edges.
+- Roofs: dark navy solar-panel look replaces the orange/yellow/green wing caps (wing colours stay on the minimap only).
+- C1 canopy (30x12 m, slab at 7.5 m, 18 round columns), central octagonal drum, blue PEARL RESEARCH PARK sign, clock with real local-time hands.
+- ESTIMATED: panel placement, canopy size, drum position and size. Needs measured captures.
+- Room data gaps: 155, 145E, 356, G16 D, 539 exist in sources but not in the inventory CSV.

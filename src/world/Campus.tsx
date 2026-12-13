@@ -26,7 +26,7 @@ function Extruded({ b, color, edge = true }: { b: Building; color: string; edge?
 }
 
 const COLORS: Record<Building["role"], string> = {
-  "prp-outline": "#c9ccd1", "prp-body": "#f1ede4", "prp-roof": "#b8c4cc",
+  "prp-outline": "#c9ccd1", "prp-body": "#f1eee6", "prp-roof": "#b8c4cc",
   annex: "#e4e0d6", mgb: "#e8e2d4", construction: "#d9d4c4", other: "#dcd8cc",
 };
 
