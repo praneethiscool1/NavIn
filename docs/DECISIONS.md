@@ -69,3 +69,9 @@ A phone page that logs GPS + compass + floor + typed measurement + note per spot
 ## D-FLOORBUG: floor selector
 - Bug: picking a floor from outside left you in the courtyard, so floors 1-7 showed only trees.
 - Fix: setLevel moves you to the nearest corridor node on that floor (skipping stairs/lift cores, and on G anything within 8 m of an entrance door, or the walk-in portal flips you back outside).
+
+## D-VITMAP: notes from the public VITmap v2 (vit-map.vercel.app, someone else's project)
+- Its PRP block ranges come from the SAME community KML we use (Google My Maps mid=1MqfJ8nGclE3KUacxTGu7yDAiTsGWP98), so they are NOT independent confirmation.
+- It states the PRP site sign colours as A blue, B orange, C yellow, D indigo, E green. Second-hand; minimap now uses these (estimated). Verify with a photo of the sign on Jimmy Carter Road.
+- Its indoor floor plans (PRP floors G-6, 498 rooms) come from "Atlas by VinnovateIT, used with permission". Not ours to copy: ask VinnovateIT for permission before using any of it.
+- Not used: their code, plans, room lists or graph.

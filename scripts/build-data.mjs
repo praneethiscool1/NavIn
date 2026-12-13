@@ -36,6 +36,9 @@ const centroid = (ring) => {
 };
 
 // ---- 2. OpenStreetMap -> world.json ----------------------------------------
+// Wing colours: the KML styling is the map author's own choice; a public note (vit-map.vercel.app, unverified, second-hand)
+// says the PRP road-side site sign uses A blue, B orange, C yellow, D indigo, E green. We use the sign colours (tag: estimated) until photographed.
+const SIGN_COLORS = { A: "#2f7fd6", B: "#f08a24", C: "#f9a825", D: "#4b4fb8", E: "#5fae4a" };
 const osm = JSON.parse(readFileSync(src("prp.geojson"), "utf8"));
 const wingsSrc = JSON.parse(readFileSync(src("wings.json"), "utf8"));
 const FLOOR_H = 4.0; // ESTIMATED. Replace after measuring stair risers on site.
@@ -75,7 +78,7 @@ const sh = wingsSrc.kmlToOsmShiftM;
 const dLon = sh.east / M_PER_DEG_LON, dLat = sh.north / M_PER_DEG_LAT;
 const wings = wingsSrc.pods.map((pod) => {
   const ring = pod.kmlPolygonLonLat.map(([lon, lat]) => toLocal(lon + dLon, lat + dLat));
-  return { podId: pod.id, wing: pod.wing, color: wingsSrc.wingColors[pod.wing], ring, centroid: centroid(ring) };
+  return { podId: pod.id, wing: pod.wing, color: SIGN_COLORS[pod.wing] ?? wingsSrc.wingColors[pod.wing], ring, centroid: centroid(ring) };
 });
 
 // The KML pods are traced from oblique imagery, so even after the shift they overhang the real footprint.
