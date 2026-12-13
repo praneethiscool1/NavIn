@@ -124,6 +124,11 @@ function parseCsv(text) {
   return body.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
 }
 const raw = parseCsv(readFileSync(src("PRP-room-inventory.csv"), "utf8"));
+// Rooms named in public sources but missing from the inventory (see data/source/extra-rooms.json). Wing comes from the number ranges.
+{
+  const have = new Set(raw.map((r) => r.room_label.trim()));
+  for (const x of JSON.parse(readFileSync(src("extra-rooms.json"), "utf8"))) if (!have.has(x.room_label)) raw.push({ block_label: "", length_printed: "", breadth_printed: "", area_m2: "", ...x });
+}
 
 // Wing lookup from KML room ranges. Level comes from the number itself (G = 0, 1xx = floor 1 ...).
 const rangeIndex = [];
@@ -322,7 +327,7 @@ if (!body || Math.abs(body.areaM2 - 11792.8) > 5) fail("PRP body area moved: " +
 if (entrances.length !== 10) fail("expected 10 entrances, got " + entrances.length);
 const c1 = entrances.find((e) => e.ref === "C1");
 if (!c1 || Math.hypot(c1.x, c1.z) > 0.5) fail("C1 is not the origin");
-if (rooms.length !== 531) fail("expected 531 rooms, got " + rooms.length);
+if (rooms.length !== 531 + 5) fail("expected 536 rooms (531 inventory + 5 extra), got " + rooms.length);
 if (rooms.filter((r) => r.kind === "restroom").length !== 80) fail("expected 80 restroom rows");
 for (const e of entrances.filter((e) => e.pod)) { // each entrance must sit on its wing after the KML correction
   const w = wings.find((x) => x.podId === e.pod);

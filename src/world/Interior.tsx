@@ -33,7 +33,7 @@ export default function Interior({ world }: { world: World }) {
           <mesh geometry={slab} position={[0, -0.3, 0]} rotation={[-Math.PI / 2, 0, 0]}>
             <meshStandardMaterial color={lighten(w.color, 0.62)} roughness={0.55} />
           </mesh>
-          <mesh geometry={wall}><meshStandardMaterial color={fp ? lighten(w.color, 0.82) : w.color} transparent opacity={fp ? 0.97 : 0.16} side={THREE.DoubleSide} depthWrite={fp} /></mesh>
+          <mesh geometry={wall}><meshStandardMaterial color={fp ? lighten(w.color, 0.92) : w.color} transparent opacity={fp ? 0.97 : 0.16} side={THREE.DoubleSide} depthWrite={fp} /></mesh>
           {fp && <mesh geometry={ceil} position={[0, 3.3, 0]} rotation={[-Math.PI / 2, 0, 0]}><meshStandardMaterial color="#f7f5ef" roughness={0.9} /></mesh>}
           {!fp && <Label text={w.wing} y={5.2} scale={7} bg={w.color} />}
         </group>

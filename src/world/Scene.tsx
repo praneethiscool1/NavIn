@@ -35,7 +35,7 @@ export default function Scene() {
       <fog attach="fog" args={["#cfe3f2", 120, 600]} />
       <Sky sunPosition={[60, 90, 40]} turbidity={4} rayleigh={1.2} />
       <hemisphereLight args={["#ffffff", "#b9d3a4", 0.7]} />
-      <ambientLight intensity={0.8} />
+      <ambientLight intensity={1.05} />
       <directionalLight position={[60, 100, 40]} intensity={1.6} />
       <Campus world={world} />
       <RouteLine />

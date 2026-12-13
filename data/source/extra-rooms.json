@@ -1,0 +1,7 @@
+[
+ {"level":"1","room_label":"155","school":"","use":"Nokia 5G Lab","flags":"added_from_web_sources|not_in_inventory"},
+ {"level":"1","room_label":"145E","school":"","use":"Counselling Room","flags":"added_from_web_sources|not_in_inventory"},
+ {"level":"3","room_label":"356","school":"","use":"Quantum Computing Lab","flags":"added_from_web_sources|not_in_inventory"},
+ {"level":"0","room_label":"G16 D","school":"","use":"Room (inventory gap)","flags":"added_from_web_sources|not_in_inventory"},
+ {"level":"5","room_label":"539","school":"","use":"Venue (E block, 5th floor)","flags":"added_from_web_sources|not_in_inventory|wing_hint_E"}
+]
