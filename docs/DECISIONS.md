@@ -49,3 +49,9 @@ Corridor shapes and door positions (replace estimated loops), lift/stair positio
 - Classrooms/labs get desk + chair rows (desk 1.2 x 0.6 x 0.75 m; chair 0.45 m). Lab chairs are yellow and desks light timber, taken from VIT's published lab photos (descriptions in the visual-reference manifest); classroom colours are placeholders.
 - Room size comes from published floor area x 0.7 (capped 2.4-8 m) so blocks fit the estimated ring; true sizes need the real floor plans.
 - Phone compass (button in GPS mode) turns the first-person view with you.
+
+## D-DEPS: security upgrade
+Next 15 -> 16.5.1 and Vitest 3 -> 5.1.2 cleared all 5 `npm audit` findings (0 left). Verified: typecheck, 18 tests, production build, Playwright floor/room view, offline reload.
+
+## D-CAPTURE: /capture page
+A phone page that logs GPS + compass + floor + typed measurement + note per spot (stored on the phone, exported as JSON/CSV). See docs/CAPTURE-GUIDE.md for the ranked shot list.
