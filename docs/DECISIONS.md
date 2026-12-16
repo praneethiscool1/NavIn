@@ -75,3 +75,9 @@ A phone page that logs GPS + compass + floor + typed measurement + note per spot
 - It states the PRP site sign colours as A blue, B orange, C yellow, D indigo, E green. Second-hand; minimap now uses these (estimated). Verify with a photo of the sign on Jimmy Carter Road.
 - Its indoor floor plans (PRP floors G-6, 498 rooms) come from "Atlas by VinnovateIT, used with permission". Not ours to copy: ask VinnovateIT for permission before using any of it.
 - Not used: their code, plans, room lists or graph.
+
+## D-ASTRA: Astra analysis (2026-12-13)
+- Result: 0 of 27 interior targets found (classroom, corridor, lobby, restroom, lifts, stairs, signage all NOT FOUND). Wing-specific facade evidence: none.
+- Measured facade samples (7x7 median): dark band #474E63 (day, E03) and #3D5275 (E02); pale wall #ACABB1 in shade; night wall #FCF7FD. Our slate panel set to #474E63.
+- Lab furniture (instrument/chemistry labs G16, 518, 243-A): black benches, blue/white counters, a blue table, teal and red equipment. Not applied: these are specialist labs, and the earlier "yellow chairs" came from other lab photos.
+- PRP-Images.zip is the same six images as before.
