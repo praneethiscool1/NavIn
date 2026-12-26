@@ -1,7 +1,7 @@
 # NavIn
 3D indoor/outdoor navigation for **Pearl Research Park (PRP), VIT Vellore**. Next.js + react-three-fiber, deployable on Vercel.
 
-**Author:** Praneeth · **Registration No:** 26BAI0136
+**Author:** Praneeth G · **Registration No:** 26BAI0136
 
 ## Features
 - Outside view with PRP facade, wing colours and greenery; floor cut-away B-7 with estimated rooms
